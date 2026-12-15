@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en-US" class="no-js">
+<head>
+	<meta charset="UTF-8" />
+	<title>Introducing Digbuild - Mezeskedonia</title>
+	<meta name="profile" content="http://gmpg.org/xfn/11" />
+	<!--[if lte IE 7 ]> <link rel="stylesheet" href="/wp-content/themes/the-erudite/css/ie7.css" type="text/css"> <![endif]-->
+	<!--[if IE 8 ]> <link rel="stylesheet" href="/wp-content/themes/the-erudite/css/ie8.css" type="text/css"> <![endif]-->
+	<script>
+		var erdt = {"More":"<span>\u2193<\/span> Keep Reading","Less":"<span>\u2191<\/span> Put Away","Info":"&#x2193; Further Information","MenuShow":"<span>\u2193<\/span> Show Menu","MenuHide":"<span>\u2191<\/span> Hide Menu","DisableKeepReading":false,"DisableHide":true};
+		(function(H){H.className=H.className.replace(/\bno-js\b/,'js')})(document.documentElement);
+	</script>
+	<meta name='robots' content='max-image-preview:large' />
+<link rel="alternate" type="application/rss+xml" title="Mezeskedonia &raquo; Feed" href="/feed.xml" />
+	<link rel='stylesheet' id='wp-block-library-css'  href='/wp-includes/css/dist/block-library/style.min.css' type='text/css' media='all' />
+<link rel='stylesheet' id='the-erudite-css'  href='/wp-content/themes/the-erudite/css/erudite.css' type='text/css' media='all' />
+<style id='wp-typography-custom-inline-css' type='text/css'>
+sup{vertical-align: 60%;font-size: 75%;line-height: 100%}sub{vertical-align: -10%;font-size: 75%;line-height: 100%}.amp{font-family: Baskerville, "Goudy Old Style", "Palatino", "Book Antiqua", "Warnock Pro", serif;font-weight: normal;font-style: italic;font-size: 1.1em;line-height: 1em}.caps{font-size: 90%}.dquo{margin-left:-.40em}.quo{margin-left:-.2em}
+</style>
+<style id='wp-typography-safari-font-workaround-inline-css' type='text/css'>
+body {-webkit-font-feature-settings: "liga";font-feature-settings: "liga";-ms-font-feature-settings: normal;}
+</style>
+<link rel='stylesheet' id='codecolorer-css'  href='/wp-content/plugins/codecolorer/codecolorer.css' type='text/css' media='screen' />
+<script type='text/javascript' src='/wp-includes/js/jquery/jquery.min.js' id='jquery-core-js'></script>
+<script type='text/javascript' src='/wp-includes/js/jquery/jquery-migrate.min.js' id='jquery-migrate-js'></script>
+<link rel="canonical" href="https://blog.mezeske.com/p/507/" />
+		<style type="text/css">
+						ol.footnotes li {list-style-type:decimal;}
+						ol.footnotes{font-size:0.8em; color:#666666;}		</style>		<style type="text/css" id="wp-custom-css">
+			body
+{
+	background: url("/wp-content/themes/evan-custom/starfield-header.jpg");
+	background-repeat: no-repeat;
+  background-position: center top;
+	background-color: black;
+	text-align: justify;
+}
+
+#header-wrap {
+	background: unset;
+	padding-top: 35px;
+	padding-left: 50px;
+}
+
+#content {
+	padding-top: 55px;
+	color: white;
+}
+
+h1, h2, h3, h4, h5 {
+	color: white;
+}
+
+h1.entry-title, h2.entry-title, h3.entry-title, h4.entry-title, h5.entry-title {
+	color: white;
+}
+
+a:link, a:visited, a:active, a:hover {
+	color: unset;
+}
+
+#menu-toggle div {
+	visibility: hidden;
+}
+
+div.pullquote-display {
+	background-color: black;
+	left: 600px;
+}
+.js .hiding #footer-wrap {
+	display: block;
+}
+
+#wrapper {
+	min-height: 100vh;
+	padding-bottom: 3em;
+}
+		</style>
+		</head>
+<body class="post-template-default single single-post postid-507 single-format-standard hiding">
+
+<div id="wrapper" class="hfeed">
+	
+	<div id="header-wrap">
+		<div id="header" role="banner">
+			<h1 id="blog-title"><span><a href="/" title="Mezeskedonia" rel="home">Mezeskedonia</a></span></h1>
+			<div id="blog-description">A realm of code bytes, sound bites, and the odd rope bight</div>
+		</div><!--  #header -->
+
+		<div id="access" role="navigation">
+			<div class="skip-link"><a href="/#content" title="Skip to content">Skip to content</a></div>
+			<div id="menu"><ul></ul></div>
+		</div><!-- #access -->
+
+	</div><!--  #header-wrap -->
+	<div id="container">
+		<div id="content" role="main">
+
+						<div id="post-507" class="post-507 post type-post status-publish format-standard hentry category-programming tag-c tag-code tag-digbuild tag-games tag-open-source">
+				<h2 class="entry-title">Introducing Digbuild</h2>
+				<div class="entry-content">
+<p><a href="/wp-content/uploads/2011/07/digbuild-screenshot-1.jpg"><img loading="lazy" src="/wp-content/uploads/2011/07/digbuild-screenshot-1-small.jpg" alt title="digbuild-screenshot-1-small" width="512" height="382" class="alignnone size-full wp-image-545" srcset="/wp-content/uploads/2011/07/digbuild-screenshot-1-small.jpg 512w, /wp-content/uploads/2011/07/digbuild-screenshot-1-small-300x223.jpg 300w" sizes="(max-width: 512px) 100vw, 512px"></a></p>
+<p>I’d like to intro­duce <a href="http://github.com/emezeske/digbuild">Digbuild</a>, an open-source game engine inspired by the excel­lent game <a href="http://www.minecraft.net/">Minecraft</a> (and <a href="http://www.infiniminer.tk/">Infiniminer</a> before it — that’s right, Minecraft is itself a clone).  I’ve been work­ing on it on and off in my spare time for a few months now, and today I decid­ed that it’s ready to show to the world.  For the last cou­ple of months I was debat­ing when it would be time to pub­lish it.  I did­n’t want to release it in such an ear­ly stage that it was unus­able, and in par­tic­u­lar I did­n’t want to release it in a state where it was near­ly impos­si­ble to build.  This week­end, though, my good friend <a href="https://github.com/blak3mill3r">Blake Miller</a> took it upon him­self to build Digbuild (say that 5 times fast), and as it turns out, the build sys­tem is rel­a­tive­ly work­able.  So, have at&nbsp;it!</p>
+<h3>What Digbuild Is</h3>
+<p>Right now Digbuild pro­vides a ran­dom­ized, vox­el-based world for the play­er to explore.  In this regard, it’s very sim­i­lar to Minecraft.  You can cre­ate and destroy blocks, and thus you can build cas­tles and any oth­er struc­tures that spring to mind.  Digbuild has sev­er­al improve­ments over Minecraft:</p>
+<ul>
+<li>Infinite world height.  You can build struc­tures as tall as you&nbsp;like.</li>
+<li>Colored light­ing.  Different blocks emit dif­fer­ent col­ors of light, and col­ored glass blocks fil­ter the light that flows through them.</li>
+<li>Translucent mate­ri­als.  Want to build a cas­tle out of six dif­fer­ent col­ors of stained glass?  Go for&nbsp;it.</li>
+<li>Bump- and spec­u­lar-mapped tex­tures: Glass is shiny and rocks are&nbsp;rough.</li>
+<li>Open source.  Want to improve some­thing that’s not change­able through an exist­ing <span class="caps">API</span>?  Hack the source to your heart’s content.</li>
+</ul>
+<p><a href="/wp-content/uploads/2011/07/digbuild-screenshot-2.jpg"><img loading="lazy" src="/wp-content/uploads/2011/07/digbuild-screenshot-2-small.jpg" alt title="digbuild-screenshot-2-small" width="512" height="381" class="alignnone size-full wp-image-546" srcset="/wp-content/uploads/2011/07/digbuild-screenshot-2-small.jpg 512w, /wp-content/uploads/2011/07/digbuild-screenshot-2-small-300x223.jpg 300w" sizes="(max-width: 512px) 100vw, 512px"></a></p>
+<h3>What Digbuild Isn’t</h3>
+<p>Although Digbuild is heav­i­ly inspired by Minecraft, it does <strong>not</strong> strive to be just like it.  If you want to play Minecraft, go play Minecraft!  The ulti­mate goal is for Digbuild to go in sev­er­al direc­tions.  We’re plan­ning a Python-based script­ing engine to make build­ing plu­g­ins easy, and it can always be forked.  There’s a lot of things that Digbuild lacks at the moment:</p>
+<ul>
+<li>It’s unfin­ished.  If you want to play a game, don’t choose Digbuild.  It’s still ear­ly in devel­op­ment, and right now is tar­get­ed towards hackers.</li>
+<li>There’s no mul­ti­play­er sup­port.  It’s planned, but is still a ways&nbsp;off.</li>
+<li>There’s no craft­ing.  The craft­ing sys­tem will even­tu­al­ly be ful­ly Python-based, but there’s no sup­port for this&nbsp;yet.</li>
+</ul>
+<p><a href="/wp-content/uploads/2011/07/digbuild-screenshot-3.jpg"><img loading="lazy" src="/wp-content/uploads/2011/07/digbuild-screenshot-3-small.jpg" alt title="digbuild-screenshot-3-small" width="512" height="384" class="alignnone size-full wp-image-547" srcset="/wp-content/uploads/2011/07/digbuild-screenshot-3-small.jpg 512w, /wp-content/uploads/2011/07/digbuild-screenshot-3-small-300x225.jpg 300w" sizes="(max-width: 512px) 100vw, 512px"></a></p>
+<h3>How to Contribute</h3>
+<p>We’d be thrilled if you want­ed to help make Digbuild bet­ter.  It’s got a long way to go before it’s real­ly a video game, but build­ing it is (at least) half the fun, right?  If you’re inter­est­ed in work­ing on it, just fork it on Github and go crazy.  Add some­thing cool?  Issue a pull request and see it get merged into the main&nbsp;game.</p>
+<p>There’s plen­ty of work to do aside from cod­ing, as well.  We need to cre­ate tex­tures for new mate­ri­als, come up with ideas for game­play, and even­tu­al­ly add sound effects.</p>
+<p>Finally, we’re under no pre­tense that Digbuild is per­fect.  It’s still a work in progress, and any kind of feed­back at this stage could be help­ful.  So don’t hold back your crit­i­cisms or&nbsp;ideas!</p>
+<p><a href="/wp-content/uploads/2011/07/digbuild-screenshot-4.jpg"><img loading="lazy" src="/wp-content/uploads/2011/07/digbuild-screenshot-4-small.jpg" alt title="digbuild-screenshot-4-small" width="512" height="382" class="alignnone size-full wp-image-548" srcset="/wp-content/uploads/2011/07/digbuild-screenshot-4-small.jpg 512w, /wp-content/uploads/2011/07/digbuild-screenshot-4-small-300x223.jpg 300w" sizes="(max-width: 512px) 100vw, 512px"></a></p>
+<h3>Learning More</h3>
+<p>I plan to write a series of arti­cles on what I con­sid­er a few of the more inter­est­ing bits of the Digbuild imple­men­ta­tion.  Right now the top­ics I expect to write about include the ran­dom ter­rain gen­er­a­tion, graph­ics opti­miza­tions, and effi­cient col­li­sion detec­tion algo­rithms.  If there’s any­thing else inter­est­ing about how Digbuild works, let me know and I’ll con­sid­er writ­ing about that&nbsp;too!</p>
+
+				</div>
+				<div class="entry-meta">
+					<span class="entry-date"><abbr class="published" title="2011-07-30T23:32:10-0700">July 30, 2011 &#8211; 11:32 pm</abbr></span>
+					<span class="meta-sep">|</span>
+					<span class="author vcard">By <a href="/author/1/" title="Posts by Evan">Evan</a></span>
+					<span class="meta-sep">|</span>
+					<span class="cat-links">Posted in <a href="/cat/3/" rel="category">Programming</a></span>
+					<span class="meta-sep">|</span>
+					<span class="tag-links">Tagged <a href="/tag/c/" rel="tag">c++</a>, <a href="/tag/code/" rel="tag">code</a>, <a href="/tag/digbuild/" rel="tag">digbuild</a>, <a href="/tag/games/" rel="tag">games</a>, <a href="/tag/open-source/" rel="tag">open source</a></span></div>
+			</div><!-- .post -->
+
+			<div id="nav-below" class="navigation">
+				<div class="nav-previous"><a href="/p/483/" rel="prev"><span class="meta-nav">&larr;</span> Boot a Kernel over Serial with U‑Boot and Kermit</a></div>
+				<div class="nav-next"><a href="/p/552/" rel="next">Building School Seating Charts in Clojure and ClojureScript: Part&nbsp;1 <span class="meta-nav">&rarr;</span></a></div>
+			</div>
+		</div><!-- #content -->
+	</div><!-- #container -->
+
+
+
+</div><!-- #wrapper .hfeed -->
+	<div id="footer-wrap">
+		<div id="footer-wrap-inner">
+			<div id="primary" class="footer">
+				<ul class="xoxo">
+								
+						</ul>
+			</div><!-- #primary .sidebar -->
+
+		<div id="secondary" class="footer">
+			<ul class="xoxo">
+	
+				<li id="categories">
+					<h3>Categories</h3>
+					<ul>
+		<li class="cat-item cat-item-7"><a href="/cat/7/">Original Music</a>
+</li>
+	<li class="cat-item cat-item-3"><a href="/cat/3/">Programming</a>
+</li>
+	<li class="cat-item cat-item-16"><a href="/cat/16/">Stories</a>
+</li>
+	<li class="cat-item cat-item-27"><a href="/cat/27/">Words That Aren&#039;t but Should Be</a>
+</li>
+ 
+
+					</ul>
+				</li>
+
+				<li id="archives">
+					<h3>Archives</h3>
+					<ul>
+		<li><a href='/m/201606/'>June 2016</a></li>
+	<li><a href='/m/201208/'>August 2012</a></li>
+	<li><a href='/m/201107/'>July 2011</a></li>
+	<li><a href='/m/201106/'>June 2011</a></li>
+	<li><a href='/m/201104/'>April 2011</a></li>
+	<li><a href='/m/201101/'>January 2011</a></li>
+	<li><a href='/m/201012/'>December 2010</a></li>
+
+					</ul>
+				</li>
+				</ul>
+		</div><!-- #secondary .sidebar -->
+
+		<div id="ternary" class="footer">
+			<ul class="xoxo">
+
+	<li id="linkcat-2" class="linkcat"><h3>Blogodonia</h3>
+	<ul class='xoxo blogroll'>
+<li><a href="http://www.futilitycloset.com/" title="An idler&#039;s miscellany  of compendious amusements">Futility Closet</a></li>
+<li><a href="http://hackedgadgets.com/" title="DIY Tech Blog">Hacked Gadgets</a></li>
+<li><a href="http://michaelandalisonburton.blogspot.com/" title="The Burton-Burtons!">Michael and Alison Burton</a></li>
+<li><a href="http://moviemegs.blogspot.com/" title="Movie Reviews and Parodies">Movie Meg</a></li>
+<li><a href="https://www.schoolseatingcharts.com" rel="me" title="My website for helping teachers easily create seating charts" target="_blank">School Seating Charts</a></li>
+
+	</ul>
+</li>
+
+				<li id="rss-links">
+					<h3>RSS Feeds</h3>
+					<ul>
+						<li><a href="/feed.xml" title="Mezeskedonia latest posts" rel="alternate" type="application/rss+xml">All posts</a></li>
+					</ul>
+				</li>
+						
+					</ul>
+				</li>
+				</ul>
+		</div><!-- #ternary .sidebar -->
+			<div id="footer">
+			</div><!-- #footer -->
+		</div><!-- #footer-wrap-inner -->
+	</div><!-- #footer-wrap -->
+<script type='text/javascript' src='/wp-content/themes/the-erudite/js/common.js' id='erudite-js'></script>
+<script type='text/javascript' src='/wp-content/plugins/wp-typography/js/clean-clipboard.min.js' id='wp-typography-cleanup-clipboard-js'></script>
+</body>
+</html>

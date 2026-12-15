@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en-US" class="no-js">
+<head>
+	<meta charset="UTF-8" />
+	<title>Introducing cppsh:  A bash-Like Shell with C++ Syntax - Mezeskedonia</title>
+	<meta name="profile" content="http://gmpg.org/xfn/11" />
+	<!--[if lte IE 7 ]> <link rel="stylesheet" href="/wp-content/themes/the-erudite/css/ie7.css" type="text/css"> <![endif]-->
+	<!--[if IE 8 ]> <link rel="stylesheet" href="/wp-content/themes/the-erudite/css/ie8.css" type="text/css"> <![endif]-->
+	<script>
+		var erdt = {"More":"<span>\u2193<\/span> Keep Reading","Less":"<span>\u2191<\/span> Put Away","Info":"&#x2193; Further Information","MenuShow":"<span>\u2193<\/span> Show Menu","MenuHide":"<span>\u2191<\/span> Hide Menu","DisableKeepReading":false,"DisableHide":true};
+		(function(H){H.className=H.className.replace(/\bno-js\b/,'js')})(document.documentElement);
+	</script>
+	<meta name='robots' content='max-image-preview:large' />
+<link rel="alternate" type="application/rss+xml" title="Mezeskedonia &raquo; Feed" href="/feed.xml" />
+	<link rel='stylesheet' id='wp-block-library-css'  href='/wp-includes/css/dist/block-library/style.min.css' type='text/css' media='all' />
+<link rel='stylesheet' id='the-erudite-css'  href='/wp-content/themes/the-erudite/css/erudite.css' type='text/css' media='all' />
+<style id='wp-typography-custom-inline-css' type='text/css'>
+sup{vertical-align: 60%;font-size: 75%;line-height: 100%}sub{vertical-align: -10%;font-size: 75%;line-height: 100%}.amp{font-family: Baskerville, "Goudy Old Style", "Palatino", "Book Antiqua", "Warnock Pro", serif;font-weight: normal;font-style: italic;font-size: 1.1em;line-height: 1em}.caps{font-size: 90%}.dquo{margin-left:-.40em}.quo{margin-left:-.2em}
+</style>
+<style id='wp-typography-safari-font-workaround-inline-css' type='text/css'>
+body {-webkit-font-feature-settings: "liga";font-feature-settings: "liga";-ms-font-feature-settings: normal;}
+</style>
+<link rel='stylesheet' id='codecolorer-css'  href='/wp-content/plugins/codecolorer/codecolorer.css' type='text/css' media='screen' />
+<script type='text/javascript' src='/wp-includes/js/jquery/jquery.min.js' id='jquery-core-js'></script>
+<script type='text/javascript' src='/wp-includes/js/jquery/jquery-migrate.min.js' id='jquery-migrate-js'></script>
+<link rel="canonical" href="https://blog.mezeske.com/p/377/" />
+		<style type="text/css">
+						ol.footnotes li {list-style-type:decimal;}
+						ol.footnotes{font-size:0.8em; color:#666666;}		</style>		<style type="text/css" id="wp-custom-css">
+			body
+{
+	background: url("/wp-content/themes/evan-custom/starfield-header.jpg");
+	background-repeat: no-repeat;
+  background-position: center top;
+	background-color: black;
+	text-align: justify;
+}
+
+#header-wrap {
+	background: unset;
+	padding-top: 35px;
+	padding-left: 50px;
+}
+
+#content {
+	padding-top: 55px;
+	color: white;
+}
+
+h1, h2, h3, h4, h5 {
+	color: white;
+}
+
+h1.entry-title, h2.entry-title, h3.entry-title, h4.entry-title, h5.entry-title {
+	color: white;
+}
+
+a:link, a:visited, a:active, a:hover {
+	color: unset;
+}
+
+#menu-toggle div {
+	visibility: hidden;
+}
+
+div.pullquote-display {
+	background-color: black;
+	left: 600px;
+}
+.js .hiding #footer-wrap {
+	display: block;
+}
+
+#wrapper {
+	min-height: 100vh;
+	padding-bottom: 3em;
+}
+		</style>
+		</head>
+<body class="post-template-default single single-post postid-377 single-format-standard hiding">
+
+<div id="wrapper" class="hfeed">
+	
+	<div id="header-wrap">
+		<div id="header" role="banner">
+			<h1 id="blog-title"><span><a href="/" title="Mezeskedonia" rel="home">Mezeskedonia</a></span></h1>
+			<div id="blog-description">A realm of code bytes, sound bites, and the odd rope bight</div>
+		</div><!--  #header -->
+
+		<div id="access" role="navigation">
+			<div class="skip-link"><a href="/#content" title="Skip to content">Skip to content</a></div>
+			<div id="menu"><ul></ul></div>
+		</div><!-- #access -->
+
+	</div><!--  #header-wrap -->
+	<div id="container">
+		<div id="content" role="main">
+
+						<div id="post-377" class="post-377 post type-post status-publish format-standard hentry category-programming tag-c tag-code tag-cppsh">
+				<h2 class="entry-title">Introducing cppsh:  A bash-Like Shell with C++ Syntax</h2>
+				<div class="entry-content">
+<p><img loading="lazy" src="/wp-content/uploads/2011/03/cppsh-logo.png" alt="cppsh" title="cppsh-logo" width="307" height="328" class="alignleft size-full wp-image-378" srcset="/wp-content/uploads/2011/03/cppsh-logo.png 307w, /wp-content/uploads/2011/03/cppsh-logo-280x300.png 280w" sizes="(max-width: 307px) 100vw, 307px"></p>
+<p>It’s been a long time in the mak­ing, but I am proud to announce the first beta release of cppsh, the bash-like shell specif­i­cal­ly designed for those engi­neers who find them­selves most com­fort­able at the reins of a C++ com­pil­er.  The best fea­tures from both bash and the C++ lan­guage come togeth­er in cppsh to make you a more pro­duc­tive shell user.  Some of the most impor­tant fea­tures of cppsh include:</p>
+<h4>File Iterators</h4>
+<p>File iter­a­tors allow you to tra­verse the files in your work­ing direc­to­ry using the con­ve­nient C++ <span class="caps">STL</span> iter­a­tor syntax:</p>
+<div class="codecolorer-container cpp twitlight" style="overflow:auto;white-space:nowrap;"><div class="cpp codecolorer">cppsh<span class="sy1">&gt;</span><br>
+<span class="kw1">for</span> <span class="br0">(</span> cppsh<span class="sy4">::</span><span class="me2">file</span><span class="sy4">::</span><span class="me2">const_iterator</span> file_iterator <span class="sy1">=</span><br>
+&nbsp; &nbsp; &nbsp; &nbsp; cppsh<span class="sy4">::</span><span class="me2">list_cwd</span><span class="br0">(</span><span class="br0">)</span>.<span class="me1">begin</span><span class="br0">(</span><span class="br0">)</span><span class="sy4">;</span><br>
+&nbsp; &nbsp; &nbsp; file_iterator <span class="sy3">!</span><span class="sy1">=</span> cppsh<span class="sy4">::</span><span class="me2">list_cwd</span><span class="br0">(</span><span class="br0">)</span>.<span class="me1">end</span><span class="br0">(</span><span class="br0">)</span><span class="sy4">;</span><br>
+&nbsp; &nbsp; &nbsp; <span class="sy2">++</span>file_iterator <span class="br0">)</span><br>
+<span class="br0">{</span><br>
+&nbsp; <span class="kw4">typedef</span> cppsh<span class="sy4">::</span><span class="me2">command_line_entry</span><span class="sy1">&lt;</span>std<span class="sy4">::</span><span class="me2">string</span><span class="sy1">&gt;</span> entry<span class="sy4">;</span><br>
+&nbsp; std<span class="sy4">::</span><span class="me2">vector</span><span class="sy1">&lt;</span>entry<span class="sy1">&gt;</span> command_line<span class="sy4">;</span><br>
+&nbsp; command_line.<span class="me1">push_back</span><span class="br0">(</span> entry<span class="br0">(</span> <span class="st0">"mv"</span> <span class="br0">)</span> <span class="br0">)</span><span class="sy4">;</span><br>
+&nbsp; command_line.<span class="me1">push_back</span><span class="br0">(</span> entry<span class="br0">(</span> <span class="st0">"-f"</span> <span class="br0">)</span> <span class="br0">)</span><span class="sy4">;</span><br>
+&nbsp; command_line.<span class="me1">push_back</span><span class="br0">(</span> entry<span class="br0">(</span> <span class="sy2">*</span>file_iterator <span class="br0">)</span> <span class="br0">)</span><span class="sy4">;</span><br>
+&nbsp; command_line.<span class="me1">push_back</span><span class="br0">(</span> entry<span class="br0">(</span> <span class="sy2">*</span>file_iterator <span class="sy2">+</span> <span class="st0">".bak"</span> <span class="br0">)</span> <span class="br0">)</span><span class="sy4">;</span><br>
+&nbsp; cppsh<span class="sy4">::</span><span class="me2">execute_command</span><span class="br0">(</span> command_line, std<span class="sy4">::</span><span class="kw3">cout</span> <span class="br0">)</span><span class="sy4">;</span><br>
+<span class="br0">}</span></div></div>
+<h4>Command Pipelines</h4>
+<p>Following the <span class="caps">UNIX</span> tra­di­tion, cppsh makes it easy to feed the out­put of one com­mand into anoth­er command:</p>
+<div class="codecolorer-container cpp twitlight" style="overflow:auto;white-space:nowrap;"><div class="cpp codecolorer">cppsh<span class="sy1">&gt;</span><br>
+<span class="kw4">typedef</span> cppsh<span class="sy4">::</span><span class="me2">command_line_entry</span><span class="sy1">&lt;</span>std<span class="sy4">::</span><span class="me2">string</span><span class="sy1">&gt;</span> entry<span class="sy4">;</span><br>
+<span class="kw4">typedef</span> std<span class="sy4">::</span><span class="me2">vector</span><span class="sy1">&lt;</span>entry<span class="sy1">&gt;</span> command<span class="sy4">;</span><br>
+<br>
+command cat_command<span class="sy4">;</span><br>
+cat_command.<span class="me1">push_back</span><span class="br0">(</span> entry<span class="br0">(</span> <span class="st0">"cat"</span> <span class="br0">)</span> <span class="br0">)</span><span class="sy4">;</span><br>
+cat_command.<span class="me1">push_back</span><span class="br0">(</span> entry<span class="br0">(</span> <span class="st0">"datafile"</span> <span class="br0">)</span> <span class="br0">)</span><span class="sy4">;</span><br>
+<br>
+command sort_command<span class="sy4">;</span><br>
+sort_command.<span class="me1">push_back</span><span class="br0">(</span> entry<span class="br0">(</span> <span class="st0">"sort"</span> <span class="br0">)</span> <span class="br0">)</span><span class="sy4">;</span><br>
+sort_command.<span class="me1">push_back</span><span class="br0">(</span> entry<span class="br0">(</span> <span class="st0">"--unique"</span> <span class="br0">)</span> <span class="br0">)</span><span class="sy4">;</span><br>
+<br>
+command wc_command<span class="sy4">;</span><br>
+wc_command.<span class="me1">push_back</span><span class="br0">(</span> entry<span class="br0">(</span> <span class="st0">"wc"</span> <span class="br0">)</span> <span class="br0">)</span><span class="sy4">;</span><br>
+wc_command.<span class="me1">push_back</span><span class="br0">(</span> entry<span class="br0">(</span> <span class="st0">"--lines"</span> <span class="br0">)</span> <span class="br0">)</span><span class="sy4">;</span><br>
+<br>
+cppsh<span class="sy4">::</span><span class="me2">command_pipeline</span><span class="sy1">&lt;</span>command<span class="sy1">&gt;</span> pipeline<span class="sy4">;</span><br>
+pipeline.<span class="me1">push_back</span><span class="br0">(</span> cat_command <span class="br0">)</span><span class="sy4">;</span><br>
+pipeline.<span class="me1">push_back</span><span class="br0">(</span> sort_command <span class="br0">)</span><span class="sy4">;</span><br>
+pipeline.<span class="me1">push_back</span><span class="br0">(</span> wc_command <span class="br0">)</span><span class="sy4">;</span><br>
+<br>
+pipeline.<span class="me1">execute</span><span class="br0">(</span> std<span class="sy4">::</span><span class="kw3">cout</span> <span class="br0">)</span><span class="sy4">;</span></div></div>
+<h4>Configurability</h4>
+<p>Like many <span class="caps">UNIX</span> pro­grams, cppsh can be con­fig­ured by edit­ing the .cpp­shrc file in your home direc­to­ry.  Unlike most <span class="caps">UNIX</span> pro­grams, how­ev­er, the .cpp­shrc file is a full-fledged C++ head­er file.  The .cpp­shrc file is respon­si­ble for defin­ing the <em>cppsh_shell</em> type.  This is done by cre­at­ing a user-spe­cif­ic traits class and pass­ing it as a para­me­ter <em>basic_cppsh_shell</em> template:</p>
+<div class="codecolorer-container cpp twitlight" style="overflow:auto;white-space:nowrap;"><div class="cpp codecolorer"><span class="co2">#ifndef DOT_CPPSHRC</span><br>
+<span class="co2">#define DOT_CPPSHRC</span><br>
+<br>
+<span class="co2">#include &lt;cppsh/basic_cppsh_shell.hpp&gt;</span><br>
+<br>
+<span class="kw2">namespace</span> cppsh <span class="br0">{</span><br>
+<br>
+<span class="kw4">struct</span> user_cppsh_traits<br>
+<span class="br0">{</span><br>
+&nbsp; &nbsp; <span class="kw4">typedef</span> vi_editing_mode editing_mode_t<span class="sy4">;</span><br>
+<br>
+&nbsp; &nbsp; <span class="kw4">static</span> <span class="kw4">const</span> <span class="kw4">int</span> command_history <span class="sy1">=</span> <span class="nu0">1000</span><span class="sy4">;</span><br>
+<br>
+&nbsp; &nbsp; <span class="kw4">static</span> std<span class="sy4">::</span><span class="me2">string</span> prompt<span class="br0">(</span><span class="br0">)</span><br>
+&nbsp; &nbsp; <span class="br0">{</span><br>
+&nbsp; &nbsp; &nbsp; &nbsp; <span class="kw1">return</span> <span class="st0">"cppsh&gt;"</span><span class="sy4">;</span><br>
+&nbsp; &nbsp; <span class="br0">}</span><br>
+<span class="br0">}</span><span class="sy4">;</span><br>
+<br>
+<span class="kw4">typedef</span> basic_cppsh_shell<span class="sy1">&lt;</span>user_cppsh_traits<span class="sy1">&gt;</span> cppsh_shell<span class="sy4">;</span><br>
+<br>
+<span class="br0">}</span> <span class="co1">// namespace cppsh</span><br>
+<br>
+<span class="co2">#endif // DOT_CPPSHRC</span></div></div>
+<h4>Extensibility</h4>
+<p>If you’re a demand­ing user, you might find that the .cpp­shrc file does not offer the pow­er you need to cus­tomize cppsh to fit your needs.  You’re still in luck!  All of the fea­tures described above (and more) are packed into only 412,011 lines of C++ code, so you can eas­i­ly hack cppsh to fit your own needs.  Internally, cppsh makes exten­sive use of tem­plate metapro­gram­ming, so the code is terse and easy to understand.</p>
+<h4>What are you waiting for?</h4>
+<p>Get start­ed with cppsh today — vis­it the <a href="/p/377/">project page</a> for down­loads and doc­u­men­ta­tion.  You’ll be hap­py you&nbsp;did.</p>
+<p>– <em>The cppsh&nbsp;team</em></p>
+
+				</div>
+				<div class="entry-meta">
+					<span class="entry-date"><abbr class="published" title="2011-04-01T00:07:09-0700">April 1, 2011 &#8211; 12:07 am</abbr></span>
+					<span class="meta-sep">|</span>
+					<span class="author vcard">By <a href="/author/1/" title="Posts by Evan">Evan</a></span>
+					<span class="meta-sep">|</span>
+					<span class="cat-links">Posted in <a href="/cat/3/" rel="category">Programming</a></span>
+					<span class="meta-sep">|</span>
+					<span class="tag-links">Tagged <a href="/tag/c/" rel="tag">c++</a>, <a href="/tag/code/" rel="tag">code</a>, <a href="/tag/cppsh/" rel="tag">cppsh</a></span></div>
+			</div><!-- .post -->
+
+			<div id="nav-below" class="navigation">
+				<div class="nav-previous"><a href="/p/353/" rel="prev"><span class="meta-nav">&larr;</span> New Song — Codename Mystic</a></div>
+				<div class="nav-next"><a href="/p/409/" rel="next">Please Don’t Request User Input in the Middle of a Lengthy Task <span class="meta-nav">&rarr;</span></a></div>
+			</div>
+		</div><!-- #content -->
+	</div><!-- #container -->
+
+
+
+</div><!-- #wrapper .hfeed -->
+	<div id="footer-wrap">
+		<div id="footer-wrap-inner">
+			<div id="primary" class="footer">
+				<ul class="xoxo">
+								
+						</ul>
+			</div><!-- #primary .sidebar -->
+
+		<div id="secondary" class="footer">
+			<ul class="xoxo">
+	
+				<li id="categories">
+					<h3>Categories</h3>
+					<ul>
+		<li class="cat-item cat-item-7"><a href="/cat/7/">Original Music</a>
+</li>
+	<li class="cat-item cat-item-3"><a href="/cat/3/">Programming</a>
+</li>
+	<li class="cat-item cat-item-16"><a href="/cat/16/">Stories</a>
+</li>
+	<li class="cat-item cat-item-27"><a href="/cat/27/">Words That Aren&#039;t but Should Be</a>
+</li>
+ 
+
+					</ul>
+				</li>
+
+				<li id="archives">
+					<h3>Archives</h3>
+					<ul>
+		<li><a href='/m/201606/'>June 2016</a></li>
+	<li><a href='/m/201208/'>August 2012</a></li>
+	<li><a href='/m/201107/'>July 2011</a></li>
+	<li><a href='/m/201106/'>June 2011</a></li>
+	<li><a href='/m/201104/'>April 2011</a></li>
+	<li><a href='/m/201101/'>January 2011</a></li>
+	<li><a href='/m/201012/'>December 2010</a></li>
+
+					</ul>
+				</li>
+				</ul>
+		</div><!-- #secondary .sidebar -->
+
+		<div id="ternary" class="footer">
+			<ul class="xoxo">
+
+	<li id="linkcat-2" class="linkcat"><h3>Blogodonia</h3>
+	<ul class='xoxo blogroll'>
+<li><a href="http://www.futilitycloset.com/" title="An idler&#039;s miscellany  of compendious amusements">Futility Closet</a></li>
+<li><a href="http://hackedgadgets.com/" title="DIY Tech Blog">Hacked Gadgets</a></li>
+<li><a href="http://michaelandalisonburton.blogspot.com/" title="The Burton-Burtons!">Michael and Alison Burton</a></li>
+<li><a href="http://moviemegs.blogspot.com/" title="Movie Reviews and Parodies">Movie Meg</a></li>
+<li><a href="https://www.schoolseatingcharts.com" rel="me" title="My website for helping teachers easily create seating charts" target="_blank">School Seating Charts</a></li>
+
+	</ul>
+</li>
+
+				<li id="rss-links">
+					<h3>RSS Feeds</h3>
+					<ul>
+						<li><a href="/feed.xml" title="Mezeskedonia latest posts" rel="alternate" type="application/rss+xml">All posts</a></li>
+					</ul>
+				</li>
+						
+					</ul>
+				</li>
+				</ul>
+		</div><!-- #ternary .sidebar -->
+			<div id="footer">
+			</div><!-- #footer -->
+		</div><!-- #footer-wrap-inner -->
+	</div><!-- #footer-wrap -->
+<script type='text/javascript' src='/wp-content/themes/the-erudite/js/common.js' id='erudite-js'></script>
+<script type='text/javascript' src='/wp-content/plugins/wp-typography/js/clean-clipboard.min.js' id='wp-typography-cleanup-clipboard-js'></script>
+</body>
+</html>

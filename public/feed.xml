@@ -1,0 +1,468 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	>
+
+<channel>
+	<title>Mezeskedonia</title>
+	<atom:link href="https://blog.mezeske.com/feed.xml" rel="self" type="application/rss+xml" />
+	<link>https://blog.mezeske.com/</link>
+	<description>A realm of code bytes, sound bites, and the odd rope bight</description>
+	<lastBuildDate>Thu, 04 May 2023 19:37:03 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=5.7.14</generator>
+	<item>
+		<title>Unbeknownsties</title>
+		<link>https://blog.mezeske.com/p/613/</link>
+		
+		<dc:creator><![CDATA[Evan]]></dc:creator>
+		<pubDate>Wed, 08 Jun 2016 04:29:56 +0000</pubDate>
+				<category><![CDATA[Words That Aren't but Should Be]]></category>
+		<guid isPermaLink="false">http://blog.mezeske.com/?p=613</guid>
+
+					<description><![CDATA[un·be·known·sties &#124; un·be·known·sti·er &#124; un·be·known·stie·st noun A lack of awareness of current events, commonly used with “a case of”. “I had a really bad case of the unbeknowsties the other day when I left my cell phone at home and couldn’t read the news.” “She must be the unbeknownstiest girl I know — she wasn’t [&#8230;]]]></description>
+										<content:encoded><![CDATA[<p>un·be·known·sties | un·be·known·sti·er | un·be·known·stie·st</p>
+<p><em>noun</em></p>
+<p>A lack of awareness of current events, commonly used with “a case of”.</p>
+<p><em style="text-indent: 1em; line-height: 1.5;">“I had a really bad case of the unbeknowsties the other day when I left my cell phone at home and couldn’t read the news.”</em></p>
+<p><em>“She must be the unbeknownstiest girl I know — she wasn’t even aware that Trump underwent prefrontal cortex reduction surgery.”</em></p>
+]]></content:encoded>
+					
+		
+		
+			</item>
+		<item>
+		<title>Building School Seating Charts in Clojure and ClojureScript: Part 1</title>
+		<link>https://blog.mezeske.com/p/552/</link>
+		
+		<dc:creator><![CDATA[Evan]]></dc:creator>
+		<pubDate>Wed, 29 Aug 2012 07:48:18 +0000</pubDate>
+				<category><![CDATA[Programming]]></category>
+		<category><![CDATA[clojure]]></category>
+		<category><![CDATA[clojurescript]]></category>
+		<category><![CDATA[schoolseatingcharts]]></category>
+		<guid isPermaLink="false">http://blog.mezeske.com/?p=552</guid>
+
+					<description><![CDATA[I recently launched a little side-project web app, School Seating Charts, which makes it easier (and faster!) for teachers to build seating charts for their classrooms. The site is built entirely in Clojure and ClojureScript, which have been a pleasure to work with. While writing this post, I realized that, for better or worse, I [&#8230;]]]></description>
+										<content:encoded><![CDATA[<p><a href="https://www.schoolseatingcharts.com"><img loading="lazy" src="https://blog.mezeske.com/wp-content/uploads/2012/08/ssc-screenshot-small.jpg" alt="School Seating Charts" title="School Seating Charts" width="540" height="353" class="aligncenter size-full wp-image-578" srcset="http://blog.mezeske.com/wp-content/uploads/2012/08/ssc-screenshot-small.jpg 540w, http://blog.mezeske.com/wp-content/uploads/2012/08/ssc-screenshot-small-300x196.jpg 300w" sizes="(max-width: 540px) 100vw, 540px"></a></p>
+<p>I recently launched a little side-project web app, <a href="https://www.schoolseatingcharts.com">School Seating Charts</a>, which makes it easier (and faster!) for teachers to build seating charts for their classrooms.  The site is built entirely in <a href="http://clojure.org/">Clojure</a> and <a href="https://github.com/clojure/clojurescript">ClojureScript</a>, which have been a pleasure to work with.</p>
+<p>While writing this post, I realized that, for better or worse, I have a lot to say about Clojure and ClojureScript development.  So, to make my life easier I’ll be splitting my thoughts into several posts.  In this first post, I will give a general overview of my development experience, and in future posts I will dive more deeply into the details.</p>
+<h4>Tooling</h4>
+<p>To build the app, manage dependencies, and generally keep myself from setting my hair on fire, I use <a href="https://github.com/technomancy/leiningen">Leiningen</a>.  There’s not much that needs to be said here — if you’re using Clojure without Leiningen, you are doing it wrong!</p>
+<p>I develop Clojure with Vim, which puts me in the (slight) minority versus Emacs users.  Overall, while the LISP-editing tools in Emacs are probably more refined, editing Clojure in Vim is not bad at all.  Between <a href="https://bitbucket.org/kotarak/vimclojure/">VimClojure</a> and <a href="http://www.vim.org/scripts/script.php?script_id=3998">Paredit.vim</a>, I’m not left wanting.  If you go down the VimClojure route, be sure to use the <a href="https://github.com/sattvik/lein-tarsier">lein-tarsier</a> Leiningen plugin, which makes it much easier to get Vim talking to an instance of your app.</p>
+<p>Finally, of course, I use the <a href="https://github.com/emezeske/lein-cljsbuild">lein-cljsbuild</a> Leiningen plugin for compiling and testing my ClojureScript code (as the author of the plugin, it would be a bit weird if I didn’t).  School Seating Charts is the reason that lein-cljsbuild exists in the first place — it’s a classic example of an open source project scratching its author’s itch.</p>
+<h4>Production Environment</h4>
+<p>The app runs on <a href="https://developers.google.com/appengine/">Google App Engine</a> (GAE).  Now, I work for Google, so I’m probably biased (although I began working for Google well after I chose to target GAE), but I have been really happy with it so far as a Clojure deployment target.</p>
+<p>GAE supports Clojure by virtue of the fact that it supports Java.  There’s a lot of interop required to work with the GAE APIs, but luckily the <a href="https://github.com/gcv/appengine-magic">appengine-magic</a> library has already taken care of almost all of this by wrapping the Java APIs in an idiomatic Clojure API.  With this in place, it really feels like there’s native support for Clojure.</p>
+<p>Like many other cloud providers, GAE takes care of a ton of the fundamentals for a web app: the database, memcache, server infrastructure, load balancing, logging, metrics, and a lot more.  This convenience comes with many restrictions, though, such as limited access to local files and outgoing network connections.  However, my app’s requirements happened to mesh nicely with the features and limitations of GAE, which I think is a large part of the reason I’ve been so happy with it.</p>
+<p>Deployment to GAE is simple.  The <em>lein appengine-prepare</em> command gets things ready and then the GAE SDK takes it from there and uploads and starts the new version of the app.</p>
+<h4>ClojureScript: The Good</h4>
+<p>I’m ambivalent about the JavaScript language.  I don’t hate it, but neither do I like it.  So, after I first read about ClojureScript, I jumped at the opportunity to write my app’s client-side code in a LISP.</p>
+<p>Overall, ClojureScript has been an absolute blast.  It has numerous advantages, such as a solid namespace system, compile-time macros, and much of the other goodness that one would expect from Clojure.  The single biggest win, though, is being able to freely share code between the client and the server.  Of course, this can be done in JavaScript with <a href="http://nodejs.org/">node.js</a>, but JavaScript is really just not that good of a server-side language.  Performance aside, I’d prefer Clojure simply due to it’s access to the massive ecosystem of Java libraries.</p>
+<p>What kinds of code does School Seating Charts share between Clojure and ClojureScript?  Well, my favorite thing is all of the HTML IDs and CSS selectors.  The HTML generated by the server and the DOM lookups made on the client always agree because the IDs and selectors are defined in one spot.  This helps to prevent a whole class of errors from those things being mismatched.</p>
+<p>The app’s config API is shared between the client and server.  So, things like “is debug mode on” or “what’s the price of the app” come from a central place and are handled by the same code, so the client and server always agree on their values.  Other shared code includes various geometry utilities that are required in both places.</p>
+<p>The best example of why I love using the same language on the client and server probably has to do with the code I wrote to shuffle students around the classroom.  The teacher lays out desks and inputs a student roster, and then can press a button to randomize the student placement, all the while respecting other criteria (e.g. keep talkers away from one another).  I originally executed this algorithm on the client, which worked fine in modern browsers, but didn’t perform very well in IE8.  After considering my options (rewrite the code in JavaScript, simplify the algorithm), I decided to move the calculations to the server and have the client retrieve them via XHR.  This change took me around 10 minutes to implement.  To me, this is mind-blowing.  The algorithm in question is pretty tricky, with lots of edge-cases, and even a straight port between languages would have taken hours and introduced bugs.</p>
+<h4>ClojureScript: The Bad</h4>
+<p>So, what are ClojureScript’s rough edges?  Well, there are a few things.  For one, with so few people using the language, you are more likely to run into edge-cases that haven’t had the bugs beaten out of them.  For instance, I used ClojureScript’s <em>pr-str</em> function to serialize data structures to send to the server.  Apparently, not many other people had tried using <em>pr-str</em> with a large data structure on IE8.  Performance was unusably bad, and I ended up having to <a href="http://dev.clojure.org/jira/browse/CLJS-340"> patch the compiler</a> to get acceptable performance.</p>
+<p>Debugging is another rough edge.  At the time of writing, ClojureScript does not have source map support, which means that when your code throws an error at runtime, you’re stuck looking at a JavaScript stack trace with little to no ClojureScript-specific information.  Personally, I found the generated JavaScript pretty easy to read, as it retains most of the symbols from the code it was compiled from.  Regardless, this clearly needs to improve.  Thankfully, people are <a href="http://dev.clojure.org/jira/browse/CLJS-5">working on it</a>.</p>
+<p>ClojureScript, like Clojure, is a hosted language.  This means that interop with the JavaScript platform is a first-class feature.  Overall, interop with JavaScript code is impressively easy.  School Seating Charts makes extensive use of <a href="http://jquery.com/">jQuery</a> and several jQuery plugins.</p>
+<p>The compiler is implemented on top of the <a href="https://developers.google.com/closure/compiler/">Google Closure Compiler</a> (yes, the terminology is extremely confusing), which means that ClojureScript can take advantage of its excellent optimizer for things like dead code elimination and compression.  This is absolutely necessary for production deployment, as for School Seating Charts, the JavaScript output is 1.8MB before optimization (it’s 188K after optimization, and 46K after gzip).</p>
+<p>However, the advanced optimizations come at a cost: if your ClojureScript code calls into any external JavaScript libraries, you must provide an <em>externs</em> file to tell the compiler which symbols need to be passed through uncompressed (Luke VanderHart wrote an <a href="http://lukevanderhart.com/2011/09/30/using-javascript-and-clojurescript.html">excellent post about this</a>).  The documentation on how to create these <em>externs</em> files is very poor, and for me, at least, required a lot of frustrating trial and error.  While this lack of documentation is ultimately a Google Closure Compiler problem, it very much affects ClojureScript development as well.</p>
+<p>With all of that said, please don’t take my criticisms of ClojureScript too seriously.  In reality, it’s inspiring that the language is scarcely 14 months old and yet is totally usable for production systems.  The community around the language is aware of all rough edges that I highlighted, and there’s work being done to address them all. </p>
+<h4>Appendix: Libraries</h4>
+<p>This is just a survey of all of the app’s direct dependencies, taken from its project.clj config file.  Some of these libraries are pretty specific to the way the app is built (stripe-java), and others are likely to be found in every Clojure web app out there (compojure).</p>
+<ul>
+<li></li><a href="https://github.com/gcv/appengine-magic">appengine-magic</a><br>
+    Makes it much easier to write a Google App Engine app in Clojure.
+<li></li><a href="https://github.com/mmcgrana/clj-stacktrace">clj-stacktrace</a><br>
+    Handy for printing out nicely formatted (and colored) stacktraces.
+<li></li><a href="https://github.com/seancorfield/clj-time">clj-time</a><br>
+    An idiomatic Clojure wrapper around Java’s Joda Time library.
+<li></li><a href="https://github.com/cemerick/friend">com.cemerick/friend</a><br>
+    Makes authentication and authorization straightforward for Compojure apps.
+<li></li><a href="https://github.com/stripe/stripe-java">com.stripe/stripe-java</a><br>
+    With this, the server-side billing code took maybe an hour to write and test.
+<li></li><a href="https://github.com/weavejester/compojure">compojure</a><br>
+    A simple and beautiful HTTP routing layer on top of <a href="https://github.com/mmcgrana/ring">Ring</a>.
+<li></li><a href="https://github.com/ibdknox/crate">crate</a><br>
+    Provides the same HTML DSL as Hiccup, but for ClojureScript.
+<li></li><a href="https://github.com/weavejester/hiccup">hiccup</a><br>
+    Provides a simple DSL for building well-formed HTML.
+<li></li><a href="https://github.com/ibdknox/jayq">jayq</a><br>
+    A little ClojureScript wrapper around common jQuery features.
+<li></li><a href="https://github.com/marick/Midje">midje</a><br>
+    A test framework for Clojure with very powerful mocking capabilities. 
+<li></li><a href="https://github.com/emezeske/prism">prism</a><br>
+    A tiny library to help share code between Clojure and ClojureScript.
+<li></li><a href="https://github.com/scgilardi/slingshot">slingshot</a></ul>
+<p>    A nice little improvement on the built-in exception features in Clojure.
+
+</p><h4>Part 2</h4>
+<p>If this post was interesting, you might want to tune in for the next post in the series.  I haven’t written it yet, but I promise it’s coming soon!</p>
+]]></content:encoded>
+		
+		
+			</item>
+		<item>
+		<title>Introducing Digbuild</title>
+		<link>https://blog.mezeske.com/p/507/</link>
+		
+		<dc:creator><![CDATA[Evan]]></dc:creator>
+		<pubDate>Sun, 31 Jul 2011 06:32:10 +0000</pubDate>
+				<category><![CDATA[Programming]]></category>
+		<category><![CDATA[c++]]></category>
+		<category><![CDATA[code]]></category>
+		<category><![CDATA[digbuild]]></category>
+		<category><![CDATA[games]]></category>
+		<category><![CDATA[open source]]></category>
+		<guid isPermaLink="false">http://blog.mezeske.com/?p=507</guid>
+
+					<description><![CDATA[I’d like to introduce Digbuild, an open-source game engine inspired by the excellent game Minecraft (and Infiniminer before it — that’s right, Minecraft is itself a clone). I’ve been working on it on and off in my spare time for a few months now, and today I decided that it’s ready to show to the [&#8230;]]]></description>
+										<content:encoded><![CDATA[<p><a href="https://blog.mezeske.com/wp-content/uploads/2011/07/digbuild-screenshot-1.jpg"><img loading="lazy" src="https://blog.mezeske.com/wp-content/uploads/2011/07/digbuild-screenshot-1-small.jpg" alt title="digbuild-screenshot-1-small" width="512" height="382" class="alignnone size-full wp-image-545" srcset="http://blog.mezeske.com/wp-content/uploads/2011/07/digbuild-screenshot-1-small.jpg 512w, http://blog.mezeske.com/wp-content/uploads/2011/07/digbuild-screenshot-1-small-300x223.jpg 300w" sizes="(max-width: 512px) 100vw, 512px"></a></p>
+<p>I’d like to introduce <a href="http://github.com/emezeske/digbuild">Digbuild</a>, an open-source game engine inspired by the excellent game <a href="http://www.minecraft.net/">Minecraft</a> (and <a href="http://www.infiniminer.tk/">Infiniminer</a> before it — that’s right, Minecraft is itself a clone).  I’ve been working on it on and off in my spare time for a few months now, and today I decided that it’s ready to show to the world.  For the last couple of months I was debating when it would be time to publish it.  I didn’t want to release it in such an early stage that it was unusable, and in particular I didn’t want to release it in a state where it was nearly impossible to build.  This weekend, though, my good friend <a href="https://github.com/blak3mill3r">Blake Miller</a> took it upon himself to build Digbuild (say that 5 times fast), and as it turns out, the build system is relatively workable.  So, have at it!</p>
+<h3>What Digbuild Is</h3>
+<p>Right now Digbuild provides a randomized, voxel-based world for the player to explore.  In this regard, it’s very similar to Minecraft.  You can create and destroy blocks, and thus you can build castles and any other structures that spring to mind.  Digbuild has several improvements over Minecraft:</p>
+<ul>
+<li>Infinite world height.  You can build structures as tall as you like.</li>
+<li>Colored lighting.  Different blocks emit different colors of light, and colored glass blocks filter the light that flows through them.</li>
+<li>Translucent materials.  Want to build a castle out of six different colors of stained glass?  Go for it.</li>
+<li>Bump- and specular-mapped textures: Glass is shiny and rocks are rough.</li>
+<li>Open source.  Want to improve something that’s not changeable through an existing API?  Hack the source to your heart’s content.</li>
+</ul>
+<p><a href="https://blog.mezeske.com/wp-content/uploads/2011/07/digbuild-screenshot-2.jpg"><img loading="lazy" src="https://blog.mezeske.com/wp-content/uploads/2011/07/digbuild-screenshot-2-small.jpg" alt title="digbuild-screenshot-2-small" width="512" height="381" class="alignnone size-full wp-image-546" srcset="http://blog.mezeske.com/wp-content/uploads/2011/07/digbuild-screenshot-2-small.jpg 512w, http://blog.mezeske.com/wp-content/uploads/2011/07/digbuild-screenshot-2-small-300x223.jpg 300w" sizes="(max-width: 512px) 100vw, 512px"></a></p>
+<h3>What Digbuild Isn’t</h3>
+<p>Although Digbuild is heavily inspired by Minecraft, it does <strong>not</strong> strive to be just like it.  If you want to play Minecraft, go play Minecraft!  The ultimate goal is for Digbuild to go in several directions.  We’re planning a Python-based scripting engine to make building plugins easy, and it can always be forked.  There’s a lot of things that Digbuild lacks at the moment:</p>
+<ul>
+<li>It’s unfinished.  If you want to play a game, don’t choose Digbuild.  It’s still early in development, and right now is targeted towards hackers.</li>
+<li>There’s no multiplayer support.  It’s planned, but is still a ways off.</li>
+<li>There’s no crafting.  The crafting system will eventually be fully Python-based, but there’s no support for this yet.</li>
+</ul>
+<p><a href="https://blog.mezeske.com/wp-content/uploads/2011/07/digbuild-screenshot-3.jpg"><img loading="lazy" src="https://blog.mezeske.com/wp-content/uploads/2011/07/digbuild-screenshot-3-small.jpg" alt title="digbuild-screenshot-3-small" width="512" height="384" class="alignnone size-full wp-image-547" srcset="http://blog.mezeske.com/wp-content/uploads/2011/07/digbuild-screenshot-3-small.jpg 512w, http://blog.mezeske.com/wp-content/uploads/2011/07/digbuild-screenshot-3-small-300x225.jpg 300w" sizes="(max-width: 512px) 100vw, 512px"></a></p>
+<h3>How to Contribute</h3>
+<p>We’d be thrilled if you wanted to help make Digbuild better.  It’s got a long way to go before it’s really a video game, but building it is (at least) half the fun, right?  If you’re interested in working on it, just fork it on Github and go crazy.  Add something cool?  Issue a pull request and see it get merged into the main game.</p>
+<p>There’s plenty of work to do aside from coding, as well.  We need to create textures for new materials, come up with ideas for gameplay, and eventually add sound effects.</p>
+<p>Finally, we’re under no pretense that Digbuild is perfect.  It’s still a work in progress, and any kind of feedback at this stage could be helpful.  So don’t hold back your criticisms or ideas!</p>
+<p><a href="https://blog.mezeske.com/wp-content/uploads/2011/07/digbuild-screenshot-4.jpg"><img loading="lazy" src="https://blog.mezeske.com/wp-content/uploads/2011/07/digbuild-screenshot-4-small.jpg" alt title="digbuild-screenshot-4-small" width="512" height="382" class="alignnone size-full wp-image-548" srcset="http://blog.mezeske.com/wp-content/uploads/2011/07/digbuild-screenshot-4-small.jpg 512w, http://blog.mezeske.com/wp-content/uploads/2011/07/digbuild-screenshot-4-small-300x223.jpg 300w" sizes="(max-width: 512px) 100vw, 512px"></a></p>
+<h3>Learning More</h3>
+<p>I plan to write a series of articles on what I consider a few of the more interesting bits of the Digbuild implementation.  Right now the topics I expect to write about include the random terrain generation, graphics optimizations, and efficient collision detection algorithms.  If there’s anything else interesting about how Digbuild works, let me know and I’ll consider writing about that too!</p>
+]]></content:encoded>
+		
+		
+			</item>
+		<item>
+		<title>Boot a Kernel over Serial with U‑Boot and Kermit</title>
+		<link>https://blog.mezeske.com/p/483/</link>
+		
+		<dc:creator><![CDATA[Evan]]></dc:creator>
+		<pubDate>Fri, 24 Jun 2011 21:07:22 +0000</pubDate>
+				<category><![CDATA[Programming]]></category>
+		<category><![CDATA[code]]></category>
+		<category><![CDATA[linux]]></category>
+		<category><![CDATA[u-boot]]></category>
+		<guid isPermaLink="false">http://blog.mezeske.com/?p=483</guid>
+
+					<description><![CDATA[I’m doing a little bit of work that involves frequently rebuilding the Linux kernel and installing it on a headless ARM board. The particular ARM board I’m working with has some vendor support for flashing kernels, but it’s slow and clunky, and I have to run it inside a Windows XP VM. The ARM board [&#8230;]]]></description>
+										<content:encoded><![CDATA[<p>I’m doing a little bit of work that involves frequently rebuilding the Linux kernel and installing it on a headless ARM board.  The particular ARM board I’m working with has some vendor support for flashing kernels, but it’s slow and clunky, and I have to run it inside a Windows XP VM.  The ARM board uses the U‑Boot bootloader, though, so it’s possible to boot the kernel in a couple of different ways.  One way would be to load the kernel via TFTP, but I haven’t gotten that working yet on my board.  The other option is to load it via serial, which isn’t very fast but requires very little setup.</p>
+<p>U‑Boot’s <em>loadm</em> command allows a kernel to be loaded, via serial, into a memory location.  The <em>bootm</em> command may then be used to boot the kernel directly, which saves time compared to writing the kernel to the flash memory and loading it from there.  The trouble is that <em>loadm</em> expects the kernel to be sent via the Kermit protocol.  I found a few examples of how to deal with Kermit, but none of them directly applied to loading a kernel with U‑Boot.</p>
+<p>I came up with the following Kermit script to solve my problem.  This script automatically waits for the board to reset, sends the <em>loadm</em> command, pushes down the kernel, and runs it via the <em>bootm</em> command.  After it boots the kernel, it turns into an interactive console.  This script relies on C‑Kermit, which I installed under Ubuntu as follows:</p>
+<div class="codecolorer-container bash twitlight" style="overflow:auto;white-space:nowrap;border:1px solid #9F9F9F;"><div class="bash codecolorer" style="padding:5px;font:normal 12px/1.4em Monaco, Lucida Console, monospace;white-space:nowrap;"><span style="color: #666666;">bash$ </span><span style="color: #c20cb9; font-weight: bold;">sudo</span> <span style="color: #c20cb9; font-weight: bold;">aptitude install</span> ckermit</div></div>
+<p>The script I’m using is as follows.  There are a lot of settings hard-coded into the script, so read the comments carefully to determine what parts you might need to change to suit your setup.  To use this script, simply copy it into a file named, for example, <em>boot-kernel</em>, give it executable permissions, and run it.</p>
+<div class="codecolorer-container bash twitlight" style="overflow:auto;white-space:nowrap;border:1px solid #9F9F9F;"><div class="bash codecolorer" style="padding:5px;font:normal 12px/1.4em Monaco, Lucida Console, monospace;white-space:nowrap;"><span style="color: #666666; font-style: italic;">#!/usr/bin/kermit</span><br>
+<br>
+<span style="color: #666666; font-style: italic;"># Serial port setup. &nbsp;These settings will likely need to be</span><br>
+<span style="color: #666666; font-style: italic;"># changed to match the configuration of your workstation</span><br>
+<span style="color: #666666; font-style: italic;"># and the ARM board you're working with.</span><br>
+<span style="color: #000000; font-weight: bold;">set</span> line <span style="color: #000000; font-weight: bold;">/</span>dev<span style="color: #000000; font-weight: bold;">/</span>ttyUSB0<br>
+<span style="color: #000000; font-weight: bold;">set</span> speed <span style="color: #000000;">115200</span><br>
+<span style="color: #000000; font-weight: bold;">set</span> serial 8n1<br>
+<br>
+<span style="color: #666666; font-style: italic;"># General C-Kermit settings. &nbsp;These probably don't need to change.</span><br>
+<span style="color: #000000; font-weight: bold;">set</span> flow-control none<br>
+<span style="color: #000000; font-weight: bold;">set</span> <span style="color: #c20cb9; font-weight: bold;">file</span> <span style="color: #7a0874; font-weight: bold;">type</span> bin<br>
+<span style="color: #000000; font-weight: bold;">set</span> carrier-watch off<br>
+<span style="color: #000000; font-weight: bold;">set</span> prefixing all<br>
+<span style="color: #000000; font-weight: bold;">set</span> modem none<br>
+<br>
+<span style="color: #7a0874; font-weight: bold;">echo</span> <span style="color: #ff0000;">"Prepared to boot new kernel. &nbsp;Reset the board now."</span><br>
+<br>
+<span style="color: #666666; font-style: italic;"># This is the string that my board outputs to allow the user to</span><br>
+<span style="color: #666666; font-style: italic;"># gain access to the U-Boot console. &nbsp;Change this to suit your</span><br>
+<span style="color: #666666; font-style: italic;"># setup.</span><br>
+input <span style="color: #000000;">60</span> <span style="color: #ff0000;">"Hit SPACE to stop autoboot"</span><br>
+<span style="color: #666666; font-style: italic;"># If your board wants you to press a different key to get to</span><br>
+<span style="color: #666666; font-style: italic;"># U-Boot, edit this line.</span><br>
+output <span style="color: #ff0000;">" "</span><br>
+input <span style="color: #000000;">5</span> <span style="color: #ff0000;">"u-boot&gt;"</span><br>
+<span style="color: #666666; font-style: italic;"># Here, 0x800000 is the memory address into which the kernel</span><br>
+<span style="color: #666666; font-style: italic;"># should be loaded.</span><br>
+lineout <span style="color: #ff0000;">"loadb 0x800000"</span><br>
+<span style="color: #666666; font-style: italic;"># This should be the absolute path to your kernel uImage file.</span><br>
+send <span style="color: #000000; font-weight: bold;">/</span>path<span style="color: #000000; font-weight: bold;">/</span>to<span style="color: #000000; font-weight: bold;">/</span>uImage<br>
+input <span style="color: #000000;">5</span> <span style="color: #ff0000;">"u-boot&gt;"</span><br>
+lineout <span style="color: #ff0000;">"bootm 0x800000"</span><br>
+<br>
+<span style="color: #666666; font-style: italic;"># This command drops you into a console where you can interact</span><br>
+<span style="color: #666666; font-style: italic;"># with the kernel.</span><br>
+connect</div></div>
+<p>Once the script has given you console control, you need to use the Kermit escape key to exit.  By default, this is set to <em>Ctrl+\</em> (that’s a backslash).  To see a list of commands, type <em>Ctrl+\</em> and then <em>?</em>.  The command to immediately exit the console is <em>q</em>.</p>
+<p>One last thing to note: this script doesn’t do any error checking.  Each of the <em>input</em> commands can fail, if it does not see the text it’s looking for in the specified time.  The script could be extended to check for errors using Kermit’s <em>IF</em> command.</p>
+]]></content:encoded>
+		
+		
+			</item>
+		<item>
+		<title>Telecommuting Has Benefits, Too</title>
+		<link>https://blog.mezeske.com/p/457/</link>
+		
+		<dc:creator><![CDATA[Evan]]></dc:creator>
+		<pubDate>Mon, 20 Jun 2011 01:33:51 +0000</pubDate>
+				<category><![CDATA[Programming]]></category>
+		<category><![CDATA[rants]]></category>
+		<category><![CDATA[telecommuting]]></category>
+		<guid isPermaLink="false">http://blog.mezeske.com/?p=457</guid>
+
+					<description><![CDATA[Recently I’ve run across a few articles (on Hacker News and elsewhere) about the drawbacks of telecommuting. I agree that there are drawbacks, but I believe that they can be counterbalanced by the benefits under the right circumstances. The Right Circumstances Not every person is cut out to telecommute, and not every job is suitable [&#8230;]]]></description>
+										<content:encoded><![CDATA[<p>Recently I’ve run across a few articles (on <a href="http://news.ycombinator.com">Hacker News</a> and elsewhere) about the drawbacks of telecommuting.  I agree that there are drawbacks, but I believe that they can be counterbalanced by the benefits under the right circumstances.</p>
+<h4>The Right Circumstances</h4>
+<p>Not every person is cut out to telecommute, and not every job is suitable to be performed remotely.  Furthermore, there are many tools available to make telecommuting much more effective.</p>
+<p>The single most important traits for a telecommuter to have are <strong>strong writing and comprehension skills</strong>.  There are no two ways about it; a telecommuter is going to engage in a lot of written communication.  You can’t yell over the cubicle wall to ask for a quick clarification.  Since they are not physically present, any communication with them requires a small amount of overhead. Thus it’s important that each bit of communication with the telecommuter be clear and concise.</p>
+<p>The ever-present communication overhead implies that jobs which require more frequent communication are less suitable for telecommuters.  The best jobs are those in which a lot of “heads down” work needs to be done.  These are the kinds of jobs where even if the employee were physically present, they’d want an office with a door that shuts tight.  Many nuts-and-bolts, back-end software engineering jobs fall into this category.  For instance, writing a device driver requires large chunks of up-front communication, but after that it requires deep concentration and few interruptions — perfect for a telecommuter.  Other jobs, such as project management, require constant communication and incur a much greater telecommuting overhead.</p>
+<p>Finally, tools are instrumental in making telecommuting work.  In a software shop, a good Wiki system allows for collaborative documentation.  A bug/feature tracking system helps keep everyone in sync on priorities.  File sharing, phone conferencing, source control, desktop sharing, VPN systems — all of these are absolutely critical to enable a telecommuter to do their job.</p>
+<p>The benefits of telecommuting only apply fully when the above circumstances are met.  It’s easy to see how telecommuting could leave a bad taste in someone’s mouth if it was attempted with the wrong person, job, or tools.</p>
+<h4>The Benefits</h4>
+<p><strong>Better documentation.</strong>  One of the major drawbacks of working with someone far away is that you can’t walk up to their desk and pick their brain.  Sure, you can call them, but once you’ve resigned yourself to the overhead of a phone call, more likely than not you’ll just send an email or instant message.  But there’s a hidden benefit to this: more knowledge ends up written down.  Informally, you end up with more knowledge in your email or IM history.  More formally, you have more opportunities to write documentation.  A good telecommuter knows when an email thread has become overgrown and needs to be dumped into a Wiki article.</p>
+<p><strong>Higher throughput.</strong>  For software jobs that require extended periods of deep concentration, telecommuting can often provide the best work environment.  This can require some effort on the remote employee’s part (e.g. establishing a no-interruption rule with the kids), but when it’s pulled off successfully it can be orders of magnitude better than being cramped up in a cubicle next to a salesperson who’s constantly on the phone.</p>
+<p><strong>More hours.</strong> The lack of a commute and the ease of making a quick lunch at home save a lot of time for a telecommuter.  When a doctor’s appointment comes up in the middle of the day, it’s easier to justify working late to make up for it, instead of taking personal time off.</p>
+<p><strong>More flexible pay.</strong>  The market value for a talented engineer differs between, say, the Bay Area and Wisconsin.  The cost of living and market demand vary drastically between different geographical areas.  A business in an expensive metropolis can save tons of money by hiring a telecommuter from an area where it’s cheaper to live.  This can benefit the telecommuter as well, if the business, for instance, splits the difference between the local and remote market salaries with the employee.</p>
+<h4>Conclusions</h4>
+<p>In no way am I trying to prescribe telecommuting as a panacea or some kind of magical efficiency booster.  But, as a telecommuter myself, I have seen it work out really well firsthand, and I feel the need to point out the fact that it does have a few tangible benefits.  Like any other business decision, though, it shouldn’t be chosen without careful thought and planning.</p>
+]]></content:encoded>
+		
+		
+			</item>
+		<item>
+		<title>Sloptimize</title>
+		<link>https://blog.mezeske.com/p/427/</link>
+		
+		<dc:creator><![CDATA[Evan]]></dc:creator>
+		<pubDate>Fri, 22 Apr 2011 00:16:35 +0000</pubDate>
+				<category><![CDATA[Programming]]></category>
+		<category><![CDATA[Words That Aren't but Should Be]]></category>
+		<category><![CDATA[code]]></category>
+		<category><![CDATA[dictionary]]></category>
+		<guid isPermaLink="false">http://blog.mezeske.com/?p=427</guid>
+
+					<description><![CDATA[hide-first-letter slop·ti·mize &#124; slop·ti·mized &#124; slop·ti·miz·ing verb To make a program run faster by decreasing the accuracy of its output. Examples of sloptimize We sloptimized the calculations to use 32-bit floats instead of 64-bit doubles, and got a 20% speedup.]]></description>
+										<content:encoded><![CDATA[<p><span style="display: none;">hide-first-letter</span></p>
+<p><strong>slop·ti·mize | slop·ti·mized | slop·ti·miz·ing</strong></p>
+<p><em>verb</em></p>
+<div style="margin-left: 40px;">
+<ul>
+<li>To make a program run faster by decreasing the accuracy of its output.</li>
+</ul>
+</div>
+<p><em>Examples of sloptimize</em></p>
+<div style="margin-left: 40px;">
+<ul>
+<li>We sloptimized the calculations to use 32-bit floats instead of 64-bit doubles, and got a 20% speedup.</li>
+</ul>
+</div>
+]]></content:encoded>
+		
+		
+			</item>
+		<item>
+		<title>Please Don’t Request User Input in the Middle of a Lengthy Task</title>
+		<link>https://blog.mezeske.com/p/409/</link>
+		
+		<dc:creator><![CDATA[Evan]]></dc:creator>
+		<pubDate>Fri, 08 Apr 2011 08:37:32 +0000</pubDate>
+				<category><![CDATA[Programming]]></category>
+		<category><![CDATA[Stories]]></category>
+		<category><![CDATA[bugs]]></category>
+		<category><![CDATA[code]]></category>
+		<category><![CDATA[rants]]></category>
+		<category><![CDATA[ux]]></category>
+		<guid isPermaLink="false">http://blog.mezeske.com/?p=409</guid>
+
+					<description><![CDATA[It’s happened to everyone. You kick off a software installer, answer a few questions about how you’d like things set up, click next and you’re presented with a long progress bar. “No problem,” you think to yourself, “this is a good excuse to grab a cuppa joe.” You leave the computer to its business and [&#8230;]]]></description>
+										<content:encoded><![CDATA[<p><img loading="lazy" src="https://blog.mezeske.com/wp-content/uploads/2011/04/say-no-to-cesura.png" alt="Just Say No" title="Just Say No" width="375" height="375" class="alignleft size-full wp-image-410" srcset="http://blog.mezeske.com/wp-content/uploads/2011/04/say-no-to-cesura.png 375w, http://blog.mezeske.com/wp-content/uploads/2011/04/say-no-to-cesura-150x150.png 150w, http://blog.mezeske.com/wp-content/uploads/2011/04/say-no-to-cesura-300x300.png 300w" sizes="(max-width: 375px) 100vw, 375px"></p>
+<p>It’s happened to everyone.  You kick off a software installer, answer a few questions about how you’d like things set up, click <em>next</em> and you’re presented with a long progress bar.  “No problem,” you think to yourself, “this is a good excuse to grab a cuppa joe.”  You leave the computer to its business and hit the kitchen, maybe catching a glance at the paper.  After some time has passed, it occurs to you that the installer’s probably been finished for a while, so you head back to your computer to start using your fresh new software.  And then <strong>BAM!</strong>  You get slapped in the face with just one last question that the installer needs you to answer.  It turns out that it’s only partially complete, and when you click <em>next</em> again, you’re presented with another long progress bar.  Now you’re faced with a decision: do you switch tasks again, or do you babysit the installer, in case it has another question?</p>
+<p>This behavior drives me <em>absolutely mad</em>.  I’m impatient with installers to begin with; they’re a hiccup (albeit a necessary one) between me and the software I want to use.  Of course, it’s not just installers that suffer from this problem.  Any piece of software that has to perform some kind of long-running task can be subject to this annoyance, simply by requiring user input anywhere except at the very beginning or end of a lengthy task.</p>
+<p>The amount of frustration this bug causes is directly proportional to how long the task will take.  I recall a recent mishap where I was installing an older Debian distro on an extremely slow ARM machine.  I thought I had answered all of its questions, and left my office to do errands for several hours.  I was confident that when I returned, the machine would be ready to go.  Of course, you know how this story ends: upon my return, I found the installer waiting for input, and it took several more hours for the installation to complete.  My work for the day was set back, and my schedule was thrown off.</p>
+<p>Thankfully, the solution to this problem is extremely obvious: batch up and prompt for all of the necessary user input before starting a long running task.  Never, ever interrupt the task to prompt for more input unless it is 100% unavoidable.  If truly unforeseen circumstances do require user action, try to continue any work that can still be performed.  If all of the work is dependent on the user feedback, consider continuing the work in the background by guessing the most likely user response.  If the user shows up and enters a different response than the one guessed, back out the guess work and do the right thing.  If the user is not present to see the prompt, at least there’s a chance that the long-running task will continue down the right path uninterrupted.</p>
+]]></content:encoded>
+		
+		
+			</item>
+		<item>
+		<title>Introducing cppsh:  A bash-Like Shell with C++ Syntax</title>
+		<link>https://blog.mezeske.com/p/377/</link>
+		
+		<dc:creator><![CDATA[Evan]]></dc:creator>
+		<pubDate>Fri, 01 Apr 2011 07:07:09 +0000</pubDate>
+				<category><![CDATA[Programming]]></category>
+		<category><![CDATA[c++]]></category>
+		<category><![CDATA[code]]></category>
+		<category><![CDATA[cppsh]]></category>
+		<guid isPermaLink="false">http://blog.mezeske.com/?p=377</guid>
+
+					<description><![CDATA[It’s been a long time in the making, but I am proud to announce the first beta release of cppsh, the bash-like shell specifically designed for those engineers who find themselves most comfortable at the reins of a C++ compiler. The best features from both bash and the C++ language come together in cppsh to [&#8230;]]]></description>
+										<content:encoded><![CDATA[<p><img loading="lazy" src="https://blog.mezeske.com/wp-content/uploads/2011/03/cppsh-logo.png" alt="cppsh" title="cppsh-logo" width="307" height="328" class="alignleft size-full wp-image-378" srcset="http://blog.mezeske.com/wp-content/uploads/2011/03/cppsh-logo.png 307w, http://blog.mezeske.com/wp-content/uploads/2011/03/cppsh-logo-280x300.png 280w" sizes="(max-width: 307px) 100vw, 307px"></p>
+<p>It’s been a long time in the making, but I am proud to announce the first beta release of cppsh, the bash-like shell specifically designed for those engineers who find themselves most comfortable at the reins of a C++ compiler.  The best features from both bash and the C++ language come together in cppsh to make you a more productive shell user.  Some of the most important features of cppsh include:</p>
+<h4>File Iterators</h4>
+<p>File iterators allow you to traverse the files in your working directory using the convenient C++ STL iterator syntax:</p>
+<div class="codecolorer-container cpp twitlight" style="overflow:auto;white-space:nowrap;border:1px solid #9F9F9F;"><div class="cpp codecolorer" style="padding:5px;font:normal 12px/1.4em Monaco, Lucida Console, monospace;white-space:nowrap;">cppsh<span style="color: #000080;">&gt;</span><br>
+<span style="color: #0000ff;">for</span> <span style="color: #008000;">(</span> cppsh<span style="color: #008080;">::</span><span style="color: #007788;">file</span><span style="color: #008080;">::</span><span style="color: #007788;">const_iterator</span> file_iterator <span style="color: #000080;">=</span><br>
+&nbsp; &nbsp; &nbsp; &nbsp; cppsh<span style="color: #008080;">::</span><span style="color: #007788;">list_cwd</span><span style="color: #008000;">(</span><span style="color: #008000;">)</span>.<span style="color: #007788;">begin</span><span style="color: #008000;">(</span><span style="color: #008000;">)</span><span style="color: #008080;">;</span><br>
+&nbsp; &nbsp; &nbsp; file_iterator <span style="color: #000040;">!</span><span style="color: #000080;">=</span> cppsh<span style="color: #008080;">::</span><span style="color: #007788;">list_cwd</span><span style="color: #008000;">(</span><span style="color: #008000;">)</span>.<span style="color: #007788;">end</span><span style="color: #008000;">(</span><span style="color: #008000;">)</span><span style="color: #008080;">;</span><br>
+&nbsp; &nbsp; &nbsp; <span style="color: #000040;">++</span>file_iterator <span style="color: #008000;">)</span><br>
+<span style="color: #008000;">{</span><br>
+&nbsp; <span style="color: #0000ff;">typedef</span> cppsh<span style="color: #008080;">::</span><span style="color: #007788;">command_line_entry</span><span style="color: #000080;">&lt;</span>std<span style="color: #008080;">::</span><span style="color: #007788;">string</span><span style="color: #000080;">&gt;</span> entry<span style="color: #008080;">;</span><br>
+&nbsp; std<span style="color: #008080;">::</span><span style="color: #007788;">vector</span><span style="color: #000080;">&lt;</span>entry<span style="color: #000080;">&gt;</span> command_line<span style="color: #008080;">;</span><br>
+&nbsp; command_line.<span style="color: #007788;">push_back</span><span style="color: #008000;">(</span> entry<span style="color: #008000;">(</span> <span style="color: #FF0000;">"mv"</span> <span style="color: #008000;">)</span> <span style="color: #008000;">)</span><span style="color: #008080;">;</span><br>
+&nbsp; command_line.<span style="color: #007788;">push_back</span><span style="color: #008000;">(</span> entry<span style="color: #008000;">(</span> <span style="color: #FF0000;">"-f"</span> <span style="color: #008000;">)</span> <span style="color: #008000;">)</span><span style="color: #008080;">;</span><br>
+&nbsp; command_line.<span style="color: #007788;">push_back</span><span style="color: #008000;">(</span> entry<span style="color: #008000;">(</span> <span style="color: #000040;">*</span>file_iterator <span style="color: #008000;">)</span> <span style="color: #008000;">)</span><span style="color: #008080;">;</span><br>
+&nbsp; command_line.<span style="color: #007788;">push_back</span><span style="color: #008000;">(</span> entry<span style="color: #008000;">(</span> <span style="color: #000040;">*</span>file_iterator <span style="color: #000040;">+</span> <span style="color: #FF0000;">".bak"</span> <span style="color: #008000;">)</span> <span style="color: #008000;">)</span><span style="color: #008080;">;</span><br>
+&nbsp; cppsh<span style="color: #008080;">::</span><span style="color: #007788;">execute_command</span><span style="color: #008000;">(</span> command_line, std<span style="color: #008080;">::</span><span style="color: #0000dd;">cout</span> <span style="color: #008000;">)</span><span style="color: #008080;">;</span><br>
+<span style="color: #008000;">}</span></div></div>
+<h4>Command Pipelines</h4>
+<p>Following the UNIX tradition, cppsh makes it easy to feed the output of one command into another command:</p>
+<div class="codecolorer-container cpp twitlight" style="overflow:auto;white-space:nowrap;border:1px solid #9F9F9F;"><div class="cpp codecolorer" style="padding:5px;font:normal 12px/1.4em Monaco, Lucida Console, monospace;white-space:nowrap;">cppsh<span style="color: #000080;">&gt;</span><br>
+<span style="color: #0000ff;">typedef</span> cppsh<span style="color: #008080;">::</span><span style="color: #007788;">command_line_entry</span><span style="color: #000080;">&lt;</span>std<span style="color: #008080;">::</span><span style="color: #007788;">string</span><span style="color: #000080;">&gt;</span> entry<span style="color: #008080;">;</span><br>
+<span style="color: #0000ff;">typedef</span> std<span style="color: #008080;">::</span><span style="color: #007788;">vector</span><span style="color: #000080;">&lt;</span>entry<span style="color: #000080;">&gt;</span> command<span style="color: #008080;">;</span><br>
+<br>
+command cat_command<span style="color: #008080;">;</span><br>
+cat_command.<span style="color: #007788;">push_back</span><span style="color: #008000;">(</span> entry<span style="color: #008000;">(</span> <span style="color: #FF0000;">"cat"</span> <span style="color: #008000;">)</span> <span style="color: #008000;">)</span><span style="color: #008080;">;</span><br>
+cat_command.<span style="color: #007788;">push_back</span><span style="color: #008000;">(</span> entry<span style="color: #008000;">(</span> <span style="color: #FF0000;">"datafile"</span> <span style="color: #008000;">)</span> <span style="color: #008000;">)</span><span style="color: #008080;">;</span><br>
+<br>
+command sort_command<span style="color: #008080;">;</span><br>
+sort_command.<span style="color: #007788;">push_back</span><span style="color: #008000;">(</span> entry<span style="color: #008000;">(</span> <span style="color: #FF0000;">"sort"</span> <span style="color: #008000;">)</span> <span style="color: #008000;">)</span><span style="color: #008080;">;</span><br>
+sort_command.<span style="color: #007788;">push_back</span><span style="color: #008000;">(</span> entry<span style="color: #008000;">(</span> <span style="color: #FF0000;">"--unique"</span> <span style="color: #008000;">)</span> <span style="color: #008000;">)</span><span style="color: #008080;">;</span><br>
+<br>
+command wc_command<span style="color: #008080;">;</span><br>
+wc_command.<span style="color: #007788;">push_back</span><span style="color: #008000;">(</span> entry<span style="color: #008000;">(</span> <span style="color: #FF0000;">"wc"</span> <span style="color: #008000;">)</span> <span style="color: #008000;">)</span><span style="color: #008080;">;</span><br>
+wc_command.<span style="color: #007788;">push_back</span><span style="color: #008000;">(</span> entry<span style="color: #008000;">(</span> <span style="color: #FF0000;">"--lines"</span> <span style="color: #008000;">)</span> <span style="color: #008000;">)</span><span style="color: #008080;">;</span><br>
+<br>
+cppsh<span style="color: #008080;">::</span><span style="color: #007788;">command_pipeline</span><span style="color: #000080;">&lt;</span>command<span style="color: #000080;">&gt;</span> pipeline<span style="color: #008080;">;</span><br>
+pipeline.<span style="color: #007788;">push_back</span><span style="color: #008000;">(</span> cat_command <span style="color: #008000;">)</span><span style="color: #008080;">;</span><br>
+pipeline.<span style="color: #007788;">push_back</span><span style="color: #008000;">(</span> sort_command <span style="color: #008000;">)</span><span style="color: #008080;">;</span><br>
+pipeline.<span style="color: #007788;">push_back</span><span style="color: #008000;">(</span> wc_command <span style="color: #008000;">)</span><span style="color: #008080;">;</span><br>
+<br>
+pipeline.<span style="color: #007788;">execute</span><span style="color: #008000;">(</span> std<span style="color: #008080;">::</span><span style="color: #0000dd;">cout</span> <span style="color: #008000;">)</span><span style="color: #008080;">;</span></div></div>
+<h4>Configurability</h4>
+<p>Like many UNIX programs, cppsh can be configured by editing the .cppshrc file in your home directory.  Unlike most UNIX programs, however, the .cppshrc file is a full-fledged C++ header file.  The .cppshrc file is responsible for defining the <em>cppsh_shell</em> type.  This is done by creating a user-specific traits class and passing it as a parameter <em>basic_cppsh_shell</em> template:</p>
+<div class="codecolorer-container cpp twitlight" style="overflow:auto;white-space:nowrap;border:1px solid #9F9F9F;"><div class="cpp codecolorer" style="padding:5px;font:normal 12px/1.4em Monaco, Lucida Console, monospace;white-space:nowrap;"><span style="color: #339900;">#ifndef DOT_CPPSHRC</span><br>
+<span style="color: #339900;">#define DOT_CPPSHRC</span><br>
+<br>
+<span style="color: #339900;">#include &lt;cppsh/basic_cppsh_shell.hpp&gt;</span><br>
+<br>
+<span style="color: #0000ff;">namespace</span> cppsh <span style="color: #008000;">{</span><br>
+<br>
+<span style="color: #0000ff;">struct</span> user_cppsh_traits<br>
+<span style="color: #008000;">{</span><br>
+&nbsp; &nbsp; <span style="color: #0000ff;">typedef</span> vi_editing_mode editing_mode_t<span style="color: #008080;">;</span><br>
+<br>
+&nbsp; &nbsp; <span style="color: #0000ff;">static</span> <span style="color: #0000ff;">const</span> <span style="color: #0000ff;">int</span> command_history <span style="color: #000080;">=</span> <span style="color: #0000dd;">1000</span><span style="color: #008080;">;</span><br>
+<br>
+&nbsp; &nbsp; <span style="color: #0000ff;">static</span> std<span style="color: #008080;">::</span><span style="color: #007788;">string</span> prompt<span style="color: #008000;">(</span><span style="color: #008000;">)</span><br>
+&nbsp; &nbsp; <span style="color: #008000;">{</span><br>
+&nbsp; &nbsp; &nbsp; &nbsp; <span style="color: #0000ff;">return</span> <span style="color: #FF0000;">"cppsh&gt;"</span><span style="color: #008080;">;</span><br>
+&nbsp; &nbsp; <span style="color: #008000;">}</span><br>
+<span style="color: #008000;">}</span><span style="color: #008080;">;</span><br>
+<br>
+<span style="color: #0000ff;">typedef</span> basic_cppsh_shell<span style="color: #000080;">&lt;</span>user_cppsh_traits<span style="color: #000080;">&gt;</span> cppsh_shell<span style="color: #008080;">;</span><br>
+<br>
+<span style="color: #008000;">}</span> <span style="color: #666666;">// namespace cppsh</span><br>
+<br>
+<span style="color: #339900;">#endif // DOT_CPPSHRC</span></div></div>
+<h4>Extensibility</h4>
+<p>If you’re a demanding user, you might find that the .cppshrc file does not offer the power you need to customize cppsh to fit your needs.  You’re still in luck!  All of the features described above (and more) are packed into only 412,011 lines of C++ code, so you can easily hack cppsh to fit your own needs.  Internally, cppsh makes extensive use of template metaprogramming, so the code is terse and easy to understand.</p>
+<h4>What are you waiting for?</h4>
+<p>Get started with cppsh today — visit the <a href="https://blog.mezeske.com/p/377/">project page</a> for downloads and documentation.  You’ll be happy you did.</p>
+<p>– <em>The cppsh team</em></p>
+]]></content:encoded>
+		
+		
+			</item>
+		<item>
+		<title>New Song — Codename Mystic</title>
+		<link>https://blog.mezeske.com/p/353/</link>
+		
+		<dc:creator><![CDATA[Evan]]></dc:creator>
+		<pubDate>Wed, 12 Jan 2011 06:26:32 +0000</pubDate>
+				<category><![CDATA[Original Music]]></category>
+		<category><![CDATA[ableton live]]></category>
+		<category><![CDATA[andromeda]]></category>
+		<category><![CDATA[choppy]]></category>
+		<category><![CDATA[music]]></category>
+		<guid isPermaLink="false">http://blog.mezeske.com/?p=353</guid>
+
+					<description><![CDATA[Here’s another song. I haven’t bothered naming it yet, so I’ll just release it under the codename I’ve been using. The song again features Ableton’s Collision instrument for the bells in the beginning. It was partly inspired by the upbeat and airy sound of Aphex Twin’s Flim, which is one of my favorite tracks of [&#8230;]]]></description>
+										<content:encoded><![CDATA[<p><img loading="lazy" src="https://blog.mezeske.com/wp-content/uploads/2011/01/gpufrac-401-300x263.png" alt="Fractastic" title="Fractastic" width="300" height="263" class="alignleft size-medium wp-image-363" srcset="http://blog.mezeske.com/wp-content/uploads/2011/01/gpufrac-401-300x263.png 300w, http://blog.mezeske.com/wp-content/uploads/2011/01/gpufrac-401.png 375w" sizes="(max-width: 300px) 100vw, 300px"></p>
+<p>Here’s another song.  I haven’t bothered naming it yet, so I’ll just release it under the codename I’ve been using.  The song again features Ableton’s Collision instrument for the bells in the beginning.  It was partly inspired by the upbeat and airy sound of <a href="http://www.youtube.com/watch?v=RhHkUg-QCwk">Aphex Twin’s Flim</a>, which is one of my favorite tracks of all time.  The audio cutting techniques that I used were probably a result of my deep love for <a href="http://www.youtube.com/watch?v=ECH2mUW_K5Q">Machine Drum’s music</a>, which has some of the sweetest audio slicing that I’ve ever heard.  Machine Drum is to audio as a teppanyaki chef is to an onion tower.</p>
+<p><a href="https://blog.mezeske.com/audio/Evan%20Mezeske%20-%20Codename%20Mystic%20%5Bv4%2C%20raw%5D.mp3" class="wpaudio">Evan Mezeske — Codename Mystic</a></p>
+]]></content:encoded>
+		
+		
+			</item>
+		<item>
+		<title>The BigBoxoCo Disco Party: Why Segmentation is Good</title>
+		<link>https://blog.mezeske.com/p/283/</link>
+		
+		<dc:creator><![CDATA[Evan]]></dc:creator>
+		<pubDate>Tue, 28 Dec 2010 02:36:44 +0000</pubDate>
+				<category><![CDATA[Programming]]></category>
+		<category><![CDATA[Stories]]></category>
+		<category><![CDATA[bugs]]></category>
+		<category><![CDATA[fireman]]></category>
+		<category><![CDATA[funny]]></category>
+		<category><![CDATA[networks]]></category>
+		<guid isPermaLink="false">http://blog.mezeske.com/?p=283</guid>
+
+					<description><![CDATA[As the freshly brewed coffee enters my mouth, I experience my first glimpse of consciousness for the day. “Where am I?” I mutter, in broken English. The gray walls around me slowly come into focus, lit by the flickering of a long-in-the-tooth fluorescent bulb. The top half of a man’s face appears over the top [&#8230;]]]></description>
+										<content:encoded><![CDATA[<p>As the freshly brewed coffee enters my mouth, I experience my first glimpse of consciousness for the day.  “Where am I?” I mutter, in broken English.  The gray walls around me slowly come into focus, lit by the flickering of a long-in-the-tooth fluorescent bulb.  The top half of a man’s face appears over the top of my cubicle wall.</p>
+<p>“How’s the wonderful world of iNetConjoinApp?”</p>
+<p>The caffeine must have made it past my blood-brain barrier, as I recognize at once that I’m at EnergyModCo, where I am one of a handful of employees.  The half-head belongs to Freyr, EnergyModCo’s COO, lead customer service rep, and deployment technician.</p>
+<p>“Umm, it’s, well, I just started working on the –”</p>
+<p>“Great, that sounds good.  You remember BigBoxoCo?”</p>
+<p>“You mean, as in our biggest cust–”</p>
+<p>“There’s a problem at one of their warehouses.  Something to do with our lighting controller.”</p>
+<p>“Oh?”</p>
+<p>“I just got off the phone with the warehouse manager.  All the lights went out for a few minutes, but they’re back on now.”</p>
+<p>“Uh, that’s bad.  Thank goodness they have skylights.”</p>
+<p>“Nope.  This is their first two-story warehouse.  The only light the first-floor customers had was from the emergency floodlights.”</p>
+<p>My throat tightens.  “Well, I’m on it.  We can’t let that happen again.”</p>
+<p>The weight of the situation slams into me like an over-packed palette of giant mayonnaise jars.  After being awake for only 25 seconds, I’m not ready to douse this kind of blaze.  I don’t have a choice though, so I lean back in my chair and gaze at the craquelure on the ceiling tiles.  How could this have happened?  I recall that at one time we did have problems with the smart-breakers that switched the lights.  They would sometimes mysteriously ignore the commands sent to them by EnergyModCo’s software.  But I fixed that by adding a watchdog that would retry the switch commands if they did not take effect.  After a brief palpitation subsides, I admit to myself that the lighting control watchdog must contain a nasty bug.</p>
+<p>After some brief email digging, face palming, and silent cursing, I manage to get a VPN connection set up so that I can SSH into EnergyModCo’s on-site lighting controller.  I bump up the logging verbosity, which requires that I restart the system, and start looking for clues.  After a few minutes, I see the periscope that is Freyr’s forehead rise above my cubicle wall.</p>
+<p>“The lights are off again!  I’ve got the BigBoxoCo manager on hold, and he’s about to lose it!”</p>
+<p>My lip quivers as I struggle to suppress my fight-or-flight instinct.  It can’t be a coincidence that the lights went off right when I restarted the software.  What have I done?  In a panic, I force our software to turn the lights back on, and thankfully it works.  At this point, I am paralyzed with fear.  I want to disable our software entirely, but what if stopping it is what made the lights go off just now?  I pull my hands away from the keyboard, fearing that anything I do might cause the BigBoxoCo manager to enter sudden cardiac arrest, or worse.</p>
+<p>Without being able to touch the on-site software, I dive into the source code, hoping to track down the bug analytically.  I pore through the entire stack, following the data flow and logic for the relatively simple lighting control subsystem.  The scheduling code makes sense.  So does the the timer code.  The trickiest code, for the watchdog system, looks entirely correct.  I rack my brain; what am I missing?  I am startled by the crack of thunder, but there doesn’t seem to be a storm outside.  As my nerves resonate with the imagined sound, Freyr’s forehead crests my cubicle wall.</p>
+<p><span class="pullquote">“The BigBoxoCo manager is flipping out.  He says, and I quote, that ‘There’s a God damned disco party going on’ in his warehouse.  They are going to have to stop accepting customers.”</span></p>
+<p>Content with having surpassed even my worst expectations, Freyr jogs back to his office.  I follow him briskly.</p>
+<p>“Freyr, can’t the manager hit the manual lighting override?  I think it might take me a while to figure out the problem.”</p>
+<p>“What are you doing away from your desk?  No!  Only BigBoxoCo’s maintenance engineer has a key to the enclosure, and he’s AWOL.  Go!”</p>
+<p>I save three seconds by running back to my desk.  At this point, I’m bouncing ideas off our other programmer, Nate.  No good; he has never worked on this system, and can only offer limited advice.  I go back to staring at the code.  I may have been unconscious an hour ago, but now the fire of my mind is burning with the focused intensity of a TIG welder.  The coffee is gone.  I begin questioning all of my assumptions.  Compiler bug?  Memory corruption?  Cosmic rays?  Nate complains about the sound of my forehead slamming against the desk.  In my heightened state of awareness, I perceive the ghostly sound of footsteps come to a stop outside my cube.  Moments pass before the shrunken form of Freyr emerges from the hallway.  I am calmed by his lack of speed as well as the fact that he is not using his periscope.</p>
+<p>“I’m sorry,” he says.</p>
+<p>“Uh, hey Freyr, what’s up…?”</p>
+<p>“I fixed the lights.  It was my fault.”</p>
+<p>Until this point, it had not crossed my mind that the problems may have been caused by the lighting controller being configured incorrectly.  “Wha — what the hell happened?”</p>
+<p>“I had configured the lighting controller at a different site with the IP address of the smart-breaker at the disco warehouse.  The other site was in a different timezone, and its schedule said that the lights should be off.”</p>
+<p>The problem was too simple.  Why didn’t I think of this?  One controller thought the lights should be on, and the other thought they should be off.  Thus, the lighting watchdogs at each site were fighting over control of the lights.  Neither controller knew about the other one; they just thought that the smart-breakers were disobeying them and retried their commands.  Over and over.  I subdue my first instinct to tackle Freyr on the spot, and murmur, “Okay.  Thanks for letting me know.”</p>
+<p>I sit still for a few minutes, allowing the turbulence of my rage to subside.  My initial response is to be angry at Freyr for wasting my time and terrifying me.  However, as I calm down and regain clarity, I realize that he did nothing wrong.  Who hasn’t mistyped an IP address before?  I know I certainly have, many times.  Freyr made a simple and understandable mistake.  The problem was that the BigBoxoCo network was set up in such a way as to allow a simple mistake to wreak utter chaos.</p>
+<hr>
+<p>As it turned out, BigBoxoCo had all of their hundreds of warehouses on the same virtual network.  Not only could BigBoxoCo’s corporate headquarters reach machines at every single warehouse, but so could any individual warehouse.  A PC at a BigBoxoCo in New York could ping a PC at a BigBoxoCo in Oregon with no problem.  Even ignoring the security repercussions of such a setup, there are good reasons to avoid it.  If the network was set up with a star topology, with only the corporate headquarters having access to every single warehouse, the disco party fiasco could have been easily avoided.  In other words, segmentation is good.</p>
+]]></content:encoded>
+		
+		
+			</item>
+	</channel>
+</rss>

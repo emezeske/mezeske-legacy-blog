@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en-US" class="no-js">
+<head>
+	<meta charset="UTF-8" />
+	<title>C++ Streams &#038; Typedefs: Be Charful - Mezeskedonia</title>
+	<meta name="profile" content="http://gmpg.org/xfn/11" />
+	<!--[if lte IE 7 ]> <link rel="stylesheet" href="/wp-content/themes/the-erudite/css/ie7.css" type="text/css"> <![endif]-->
+	<!--[if IE 8 ]> <link rel="stylesheet" href="/wp-content/themes/the-erudite/css/ie8.css" type="text/css"> <![endif]-->
+	<script>
+		var erdt = {"More":"<span>\u2193<\/span> Keep Reading","Less":"<span>\u2191<\/span> Put Away","Info":"&#x2193; Further Information","MenuShow":"<span>\u2193<\/span> Show Menu","MenuHide":"<span>\u2191<\/span> Hide Menu","DisableKeepReading":false,"DisableHide":true};
+		(function(H){H.className=H.className.replace(/\bno-js\b/,'js')})(document.documentElement);
+	</script>
+	<meta name='robots' content='max-image-preview:large' />
+<link rel="alternate" type="application/rss+xml" title="Mezeskedonia &raquo; Feed" href="/feed.xml" />
+	<link rel='stylesheet' id='wp-block-library-css'  href='/wp-includes/css/dist/block-library/style.min.css' type='text/css' media='all' />
+<link rel='stylesheet' id='the-erudite-css'  href='/wp-content/themes/the-erudite/css/erudite.css' type='text/css' media='all' />
+<style id='wp-typography-custom-inline-css' type='text/css'>
+sup{vertical-align: 60%;font-size: 75%;line-height: 100%}sub{vertical-align: -10%;font-size: 75%;line-height: 100%}.amp{font-family: Baskerville, "Goudy Old Style", "Palatino", "Book Antiqua", "Warnock Pro", serif;font-weight: normal;font-style: italic;font-size: 1.1em;line-height: 1em}.caps{font-size: 90%}.dquo{margin-left:-.40em}.quo{margin-left:-.2em}
+</style>
+<style id='wp-typography-safari-font-workaround-inline-css' type='text/css'>
+body {-webkit-font-feature-settings: "liga";font-feature-settings: "liga";-ms-font-feature-settings: normal;}
+</style>
+<link rel='stylesheet' id='codecolorer-css'  href='/wp-content/plugins/codecolorer/codecolorer.css' type='text/css' media='screen' />
+<script type='text/javascript' src='/wp-includes/js/jquery/jquery.min.js' id='jquery-core-js'></script>
+<script type='text/javascript' src='/wp-includes/js/jquery/jquery-migrate.min.js' id='jquery-migrate-js'></script>
+<link rel="canonical" href="https://blog.mezeske.com/p/170/" />
+		<style type="text/css">
+						ol.footnotes li {list-style-type:decimal;}
+						ol.footnotes{font-size:0.8em; color:#666666;}		</style>		<style type="text/css" id="wp-custom-css">
+			body
+{
+	background: url("/wp-content/themes/evan-custom/starfield-header.jpg");
+	background-repeat: no-repeat;
+  background-position: center top;
+	background-color: black;
+	text-align: justify;
+}
+
+#header-wrap {
+	background: unset;
+	padding-top: 35px;
+	padding-left: 50px;
+}
+
+#content {
+	padding-top: 55px;
+	color: white;
+}
+
+h1, h2, h3, h4, h5 {
+	color: white;
+}
+
+h1.entry-title, h2.entry-title, h3.entry-title, h4.entry-title, h5.entry-title {
+	color: white;
+}
+
+a:link, a:visited, a:active, a:hover {
+	color: unset;
+}
+
+#menu-toggle div {
+	visibility: hidden;
+}
+
+div.pullquote-display {
+	background-color: black;
+	left: 600px;
+}
+.js .hiding #footer-wrap {
+	display: block;
+}
+
+#wrapper {
+	min-height: 100vh;
+	padding-bottom: 3em;
+}
+		</style>
+		</head>
+<body class="post-template-default single single-post postid-170 single-format-standard hiding">
+
+<div id="wrapper" class="hfeed">
+	
+	<div id="header-wrap">
+		<div id="header" role="banner">
+			<h1 id="blog-title"><span><a href="/" title="Mezeskedonia" rel="home">Mezeskedonia</a></span></h1>
+			<div id="blog-description">A realm of code bytes, sound bites, and the odd rope bight</div>
+		</div><!--  #header -->
+
+		<div id="access" role="navigation">
+			<div class="skip-link"><a href="/#content" title="Skip to content">Skip to content</a></div>
+			<div id="menu"><ul></ul></div>
+		</div><!-- #access -->
+
+	</div><!--  #header-wrap -->
+	<div id="container">
+		<div id="content" role="main">
+
+						<div id="post-170" class="post-170 post type-post status-publish format-standard hentry category-programming tag-c tag-caveats tag-code tag-rants">
+				<h2 class="entry-title">C++ Streams <span class="amp">&amp;</span> Typedefs: Be Charful</h2>
+				<div class="entry-content">
+<p>The C++ type­def key­word is indis­pens­able in many sit­u­a­tions, espe­cial­ly for writ­ing portable low-lev­el code.  However, in some cir­cum­stances it can cause trou­ble, par­tic­u­lar­ly when it comes to func­tion over­load­ing.  Consider the fol­low­ing C++ tem­plate&nbsp;class:</p>
+<div class="codecolorer-container cpp twitlight" style="overflow:auto;white-space:nowrap;"><div class="cpp codecolorer"><span class="kw2">template</span> <span class="sy1">&lt;</span><span class="kw2">typename</span> T<span class="sy1">&gt;</span><br>
+<span class="kw4">struct</span> foobar<br>
+<span class="br0">{</span><br>
+&nbsp; &nbsp; foobar<span class="br0">(</span> <span class="kw4">const</span> T foo <span class="br0">)</span> <span class="sy4">:</span> foo_<span class="br0">(</span> foo <span class="br0">)</span> <span class="br0">{</span><span class="br0">}</span><br>
+&nbsp; &nbsp; T foo_<span class="sy4">;</span><br>
+<span class="br0">}</span><span class="sy4">;</span></div></div>
+<p>One might want to write a sim­ple stream out­put oper­a­tor to for­mat the tem­plate class’ mem­ber val­ues, e.g. for debug­ging purposes:</p>
+<div class="codecolorer-container cpp twitlight" style="overflow:auto;white-space:nowrap;"><div class="cpp codecolorer"><span class="kw2">template</span> <span class="sy1">&lt;</span><span class="kw2">typename</span> T<span class="sy1">&gt;</span><br>
+ostream<span class="sy3">&amp;</span> operator<span class="sy1">&lt;&lt;</span><span class="br0">(</span> ostream<span class="sy3">&amp;</span> s, <span class="kw4">const</span> foobar<span class="sy1">&lt;</span>T<span class="sy1">&gt;</span><span class="sy3">&amp;</span> fb <span class="br0">)</span><br>
+<span class="br0">{</span><br>
+&nbsp; &nbsp; <span class="kw1">return</span> s <span class="sy1">&lt;&lt;</span> <span class="st0">"foo: "</span> <span class="sy1">&lt;&lt;</span> fb.<span class="me1">foo_</span><span class="sy4">;</span><br>
+<span class="br0">}</span></div></div>
+<p>This seems rea­son­able.  Now, let’s assume that this tem­plate is going to be used in a con­text where T will be one of sev­er­al fixed-width inte­ger types.  These are usu­al­ly type­defs from a head­er like <a href="http://en.wikipedia.org/wiki/Stdint.h">stdint.h</a> (for those that don’t mind includ­ing a C head­er) or <a href="http://www.boost.org/doc/libs/1_38_0/libs/integer/cstdint.htm">boost/cstdint.hpp</a> (to be a C++ purist).  They are com­mon­ly named int64_t, int32_t, int16_t, and int8_t, where the X in intX_t spec­i­fies the num­ber of bits used to rep­re­sent the inte­ger.  There are also unsigned vari­ants, but we’ll ignore those for this discussion.</p>
+<p>Let’s now explore what hap­pens when we ini­tial­ize a foobar&lt;intX_t&gt; instance with its foo_ mem­ber set to a small inte­ger and print it to stan­dard out­put via our cus­tom stream out­put operator:</p>
+<div class="codecolorer-container cpp twitlight" style="overflow:auto;white-space:nowrap;"><div class="cpp codecolorer"><span class="kw3">cout</span> <span class="sy1">&lt;&lt;</span> foobar<span class="sy1">&lt;</span><span class="kw4">int64_t</span><span class="sy1">&gt;</span><span class="br0">(</span> <span class="nu0">42</span> <span class="br0">)</span> <span class="sy1">&lt;&lt;</span> endl<span class="sy4">;</span><br>
+<span class="kw3">cout</span> <span class="sy1">&lt;&lt;</span> foobar<span class="sy1">&lt;</span><span class="kw4">int32_t</span><span class="sy1">&gt;</span><span class="br0">(</span> <span class="nu0">42</span> <span class="br0">)</span> <span class="sy1">&lt;&lt;</span> endl<span class="sy4">;</span><br>
+<span class="kw3">cout</span> <span class="sy1">&lt;&lt;</span> foobar<span class="sy1">&lt;</span><span class="kw4">int16_t</span><span class="sy1">&gt;</span><span class="br0">(</span> <span class="nu0">42</span> <span class="br0">)</span> <span class="sy1">&lt;&lt;</span> endl<span class="sy4">;</span></div></div>
+<p>Each of these state­ments prints “foo: 42”, as expect­ed.  Great, every­thing works!  But wait, there was one type that we did­n’t&nbsp;test:</p>
+<div class="codecolorer-container cpp twitlight" style="overflow:auto;white-space:nowrap;"><div class="cpp codecolorer"><span class="kw3">cout</span> <span class="sy1">&lt;&lt;</span> foobar<span class="sy1">&lt;</span><span class="kw4">int8_t</span><span class="sy1">&gt;</span><span class="br0">(</span> <span class="nu0">42</span> <span class="br0">)</span> <span class="sy1">&lt;&lt;</span> endl<span class="sy4">;</span></div></div>
+<p>This prints “foo: *” instead of “foo: 42”.  This is prob­a­bly not the expect­ed result of print­ing the val­ue of an int8_t.  After all, it looks and feels just like all of the oth­er intX_t types!  What caus­es it to be print­ed dif­fer­ent­ly from the oth­er types?  Let’s look at how the inte­ger types might be defined for an x86 machine:</p>
+<div class="codecolorer-container cpp twitlight" style="overflow:auto;white-space:nowrap;"><div class="cpp codecolorer"><span class="kw4">typedef</span> <span class="kw4">long</span> <span class="kw4">int</span> <span class="kw4">int64_t</span><span class="sy4">;</span><br>
+<span class="kw4">typedef</span> <span class="kw4">int</span> <span class="kw4">int32_t</span><span class="sy4">;</span><br>
+<span class="kw4">typedef</span> <span class="kw4">short</span> <span class="kw4">int16_t</span><span class="sy4">;</span><br>
+<span class="kw4">typedef</span> <span class="kw4">char</span> <span class="kw4">int8_t</span><span class="sy4">;</span></div></div>
+<p>The prob­lem is that the only way to rep­re­sent an inte­ger with exact­ly 8 bits (and no more) is with a char (at least on the x86 archi­tec­ture).  While a char is an inte­ger, it is also a… char­ac­ter.  So, this trou­ble is caused by the fact that the char type is try­ing to be two things at&nbsp;once.</p>
+<p>A sim­ple (but incor­rect) approach to work around this is to over­load<sup><a href="/#footnote_0_170" id="identifier_0_170" class="footnote-link footnote-identifier-link" title="If you are curious as to why I suggest overloading instead of template specialization, see this article.">1</a></sup> the stream out­put oper­a­tor for the int8_t type, and force it to be print­ed as a number:</p>
+<div class="codecolorer-container cpp twitlight" style="overflow:auto;white-space:nowrap;"><div class="cpp codecolorer"><span class="co1">// This is incorrect:</span><br>
+ostream<span class="sy3">&amp;</span> operator<span class="sy1">&lt;&lt;</span><span class="br0">(</span> ostream<span class="sy3">&amp;</span> s, <span class="kw4">const</span> <span class="kw4">int8_t</span> i <span class="br0">)</span><br>
+<span class="br0">{</span><br>
+&nbsp; &nbsp; <span class="kw1">return</span> s <span class="sy1">&lt;&lt;</span> <span class="kw2">static_cast</span><span class="sy1">&lt;</span><span class="kw4">int</span><span class="sy1">&gt;</span><span class="br0">(</span> i <span class="br0">)</span><span class="sy4">;</span><br>
+<span class="br0">}</span></div></div>
+<p>The prob­lem with this approach is that the int8_t type­def <strong>does not rep­re­sent a unique type</strong>.  The type­def key­word is named poor­ly; it does not intro­duce new types.  Rather, it cre­ates alias­es for exist­ing types.  By over­load­ing the stream out­put oper­a­tor for the int8_t type, the char type­’s oper­a­tor is being over­loaded as well.  Since the stan­dard library already defines a stream out­put oper­a­tor for the char type, the above def­i­n­i­tion would vio­late the <a href="http://en.wikipedia.org/wiki/One_Definition_Rule">One Definition Rule</a> and result in a com­pil­er error.  Even if it did com­pile, the results of redefin­ing the way char­ac­ters are print­ed would prob­a­bly not be desirable.</p>
+<p>An alter­na­tive (work­ing) solu­tion to the prob­lem is to over­load the out­put stream oper­a­tor for the foobar&lt;int8_t&gt; type:</p>
+<div class="codecolorer-container cpp twitlight" style="overflow:auto;white-space:nowrap;"><div class="cpp codecolorer">ostream<span class="sy3">&amp;</span> operator<span class="sy1">&lt;&lt;</span><span class="br0">(</span> ostream<span class="sy3">&amp;</span> s, <span class="kw4">const</span> foobar<span class="sy1">&lt;</span><span class="kw4">int8_t</span><span class="sy1">&gt;</span><span class="sy3">&amp;</span> fb <span class="br0">)</span><br>
+<span class="br0">{</span><br>
+&nbsp; &nbsp; <span class="kw1">return</span> s <span class="sy1">&lt;&lt;</span> <span class="st0">"foo: "</span> <span class="sy1">&lt;&lt;</span> <span class="kw2">static_cast</span><span class="sy1">&lt;</span><span class="kw4">int</span><span class="sy1">&gt;</span><span class="br0">(</span> fb.<span class="me1">foo_</span> <span class="br0">)</span><span class="sy4">;</span><br>
+<span class="br0">}</span></div></div>
+<p>This def­i­n­i­tion does not clash with any exist­ing over­loads from the stan­dard library, and it effec­tive­ly caus­es the int8_t to be print­ed as an inte­ger.  The down­side is that it will cause unex­pect­ed behav­ior when a foobar&lt;char&gt; is print­ed, if the pro­gram­mer intends char to rep­re­sent a char­ac­ter.  The only way to avoid this would be to define int8_t as a class instead of mak­ing it a type­def, and pro­vid­ing a well-behaved stream out­put oper­a­tor for that class.  The class’ arith­metic oper­a­tors could be over­loaded to make it look almost exact­ly like a <a href="http://en.wikipedia.org/wiki/Plain_old_data_structure"><span class="caps">POD</span></a> inte­ger, and it would­n’t nec­es­sar­i­ly take up any extra mem­o­ry.  However, this solu­tion is still not ide­al, because class­es behave dif­fer­ent­ly than <span class="caps">POD</span> types in sub­tle ways (e.g. <span class="caps">POD</span> types are not ini­tial­ized by default, but class­es&nbsp;are).</p>
+<p>If there’s any­thing to take away from this, it’s that the C++ char type is an odd beast to watch out for.  Also, the name of the type­def oper­a­tor could use some improvement…</p>
+<ol class="footnotes"><li id="footnote_0_170" class="footnote">If you are curi­ous as to why I sug­gest over­load­ing instead of tem­plate spe­cial­iza­tion, see <a href="http://www.gotw.ca/publications/mill17.htm">this arti­cle</a>. [<a href="/#identifier_0_170" class="footnote-link footnote-back-link">↩</a>]</li></ol>
+				</div>
+				<div class="entry-meta">
+					<span class="entry-date"><abbr class="published" title="2010-12-23T10:02:52-0700">December 23, 2010 &#8211; 10:02 am</abbr></span>
+					<span class="meta-sep">|</span>
+					<span class="author vcard">By <a href="/author/1/" title="Posts by Evan">Evan</a></span>
+					<span class="meta-sep">|</span>
+					<span class="cat-links">Posted in <a href="/cat/3/" rel="category">Programming</a></span>
+					<span class="meta-sep">|</span>
+					<span class="tag-links">Tagged <a href="/tag/c/" rel="tag">c++</a>, <a href="/tag/caveats/" rel="tag">caveats</a>, <a href="/tag/code/" rel="tag">code</a>, <a href="/tag/rants/" rel="tag">rants</a></span></div>
+			</div><!-- .post -->
+
+			<div id="nav-below" class="navigation">
+				<div class="nav-previous"><a href="/p/82/" rel="prev"><span class="meta-nav">&larr;</span> New Song — Tecate Plus</a></div>
+				<div class="nav-next"><a href="/p/245/" rel="next">New Song — Spelunkatronis <span class="meta-nav">&rarr;</span></a></div>
+			</div>
+		</div><!-- #content -->
+	</div><!-- #container -->
+
+
+
+</div><!-- #wrapper .hfeed -->
+	<div id="footer-wrap">
+		<div id="footer-wrap-inner">
+			<div id="primary" class="footer">
+				<ul class="xoxo">
+								
+						</ul>
+			</div><!-- #primary .sidebar -->
+
+		<div id="secondary" class="footer">
+			<ul class="xoxo">
+	
+				<li id="categories">
+					<h3>Categories</h3>
+					<ul>
+		<li class="cat-item cat-item-7"><a href="/cat/7/">Original Music</a>
+</li>
+	<li class="cat-item cat-item-3"><a href="/cat/3/">Programming</a>
+</li>
+	<li class="cat-item cat-item-16"><a href="/cat/16/">Stories</a>
+</li>
+	<li class="cat-item cat-item-27"><a href="/cat/27/">Words That Aren&#039;t but Should Be</a>
+</li>
+ 
+
+					</ul>
+				</li>
+
+				<li id="archives">
+					<h3>Archives</h3>
+					<ul>
+		<li><a href='/m/201606/'>June 2016</a></li>
+	<li><a href='/m/201208/'>August 2012</a></li>
+	<li><a href='/m/201107/'>July 2011</a></li>
+	<li><a href='/m/201106/'>June 2011</a></li>
+	<li><a href='/m/201104/'>April 2011</a></li>
+	<li><a href='/m/201101/'>January 2011</a></li>
+	<li><a href='/m/201012/'>December 2010</a></li>
+
+					</ul>
+				</li>
+				</ul>
+		</div><!-- #secondary .sidebar -->
+
+		<div id="ternary" class="footer">
+			<ul class="xoxo">
+
+	<li id="linkcat-2" class="linkcat"><h3>Blogodonia</h3>
+	<ul class='xoxo blogroll'>
+<li><a href="http://www.futilitycloset.com/" title="An idler&#039;s miscellany  of compendious amusements">Futility Closet</a></li>
+<li><a href="http://hackedgadgets.com/" title="DIY Tech Blog">Hacked Gadgets</a></li>
+<li><a href="http://michaelandalisonburton.blogspot.com/" title="The Burton-Burtons!">Michael and Alison Burton</a></li>
+<li><a href="http://moviemegs.blogspot.com/" title="Movie Reviews and Parodies">Movie Meg</a></li>
+<li><a href="https://www.schoolseatingcharts.com" rel="me" title="My website for helping teachers easily create seating charts" target="_blank">School Seating Charts</a></li>
+
+	</ul>
+</li>
+
+				<li id="rss-links">
+					<h3>RSS Feeds</h3>
+					<ul>
+						<li><a href="/feed.xml" title="Mezeskedonia latest posts" rel="alternate" type="application/rss+xml">All posts</a></li>
+					</ul>
+				</li>
+						
+					</ul>
+				</li>
+				</ul>
+		</div><!-- #ternary .sidebar -->
+			<div id="footer">
+			</div><!-- #footer -->
+		</div><!-- #footer-wrap-inner -->
+	</div><!-- #footer-wrap -->
+<script type='text/javascript' src='/wp-content/themes/the-erudite/js/common.js' id='erudite-js'></script>
+<script type='text/javascript' src='/wp-content/plugins/wp-typography/js/clean-clipboard.min.js' id='wp-typography-cleanup-clipboard-js'></script>
+</body>
+</html>
